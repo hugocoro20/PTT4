@@ -11,7 +11,7 @@ import io, math, sys
 from pathlib import Path
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import Wedge, Rectangle, Circle
+from matplotlib.patches import Wedge, Rectangle, Circle, Polygon, Arc
 import pymupdf
 from PIL import Image
 from openpyxl import Workbook
@@ -25,6 +25,7 @@ M_PT = 0.0706                     # metros por punto PDF (1:200 en A1)
 H_PX, SENSOR_MM = 2592, 5.18
 TH_MIN, TH_MAX = 33.9, 81.7       # grados
 D_OBJ = 80                        # px/m
+FRANJA_M = 8.0                    # anchura de la franja perimetral vigilada junto a la fachada (m)
 FONDO_PATIO_M = 16.0              # a confirmar (medido sobre el croquis)
 RACK = (1300, 580)                # rack en la sala de racks
 LIM_CABLE = 90                    # m de enlace permanente (CE4 N5)
@@ -60,7 +61,9 @@ def calc(c):
     dist = math.dist(p, t) * M_PT
     # En el patio cada diagonal se vigila desde sus dos extremos: cada cámara cubre la mitad con margen
     alcance = dist * 0.55 if zona == 'Patio' else dist
-    th = math.degrees(2 * math.atan(H_PX / (2 * D_OBJ * alcance)))
+    th = math.degrees(2 * math.atan(H_PX / (2 * D_OBJ * alcance)))   # el más abierto que da 80 px/m
+    if n:  # fachada: basta con abrir lo necesario para la franja perimetral al final del tramo
+        th = min(th, math.degrees(2 * math.atan(FRANJA_M / (2 * alcance))))
     th = max(TH_MIN, min(TH_MAX, th))
     f = (SENSOR_MM / 2) / math.tan(math.radians(th / 2))
     dens = H_PX / (2 * alcance * math.tan(math.radians(th / 2)))
@@ -84,19 +87,38 @@ def fondo(ax, box, dpi=200):
     ax.set_xlim(x0, x1); ax.set_ylim(y1, y0); ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect('equal')
 
 
+def simbolo(ax, x, y, a, col):
+    """Bullet visto en planta: cuerpo rectangular + visera, orientado según el eje a (rad)."""
+    ca, sa = math.cos(a), math.sin(a)
+    def rot(pts): return [(x + u * ca - v * sa, y + u * sa + v * ca) for u, v in pts]
+    ax.add_patch(Polygon(rot([(-9, -4.5), (7, -4.5), (7, 4.5), (-9, 4.5)]), fc=col, ec='black', lw=0.7, zorder=7))
+    ax.add_patch(Polygon(rot([(7, -3), (12, -6), (12, 6), (7, 3)]), fc='black', ec='black', lw=0.5, zorder=7))
+    ax.add_patch(Polygon(rot([(-12, -1.5), (-9, -1.5), (-9, 1.5), (-12, 1.5)]), fc='#555555', ec='none', zorder=7))  # soporte
+
+
 def dibuja(ax, zonas):
     for c in CAMARAS:
         if c[1] not in zonas: continue
-        k = calc(c); (x, y) = c[4]
+        k = calc(c); p, t = c[4], c[5]
+        # separa del vértice las dos cámaras de una misma esquina, desplazándolas hacia lo que vigilan
+        dx, dy = t[0] - p[0], t[1] - p[1]; L = math.hypot(dx, dy)
+        x, y = p[0] + 9 * dx / L, p[1] + 9 * dy / L
         R = k['alcance'] / M_PT
         col = '#c0392b' if c[2] == 'Báculo' else '#1f6fb4'
-        # en el plano la y crece hacia abajo: se dibuja con el ángulo reflejado
-        ax.add_patch(Wedge((x, y), R, -k['ang'] - k['th'] / 2, -k['ang'] + k['th'] / 2, fc=col, alpha=0.13, ec=col, lw=0.8))
-        ax.add_patch(Circle((x, y), 5, fc=col, ec='white', lw=0.8, zorder=5))
-        a = math.radians(-k['ang'])
-        ax.annotate(c[0], (x, y), (x + 26 * math.cos(a), y + 26 * math.sin(a)), fontsize=6, fontweight='bold',
-                    color='white', ha='center', va='center', zorder=6,
-                    bbox=dict(boxstyle='round,pad=0.2', fc=col, ec='none'))
+        a0 = -k['ang']                      # ángulo del eje en coordenadas del plano (y hacia abajo)
+        a = math.radians(a0)
+        ax.add_patch(Wedge((x, y), R, a0 - k['th'] / 2, a0 + k['th'] / 2, fc=col, alpha=0.06, ec='none', zorder=2))
+        for s in (-1, 1):                   # bordes del cono
+            b = math.radians(a0 + s * k['th'] / 2)
+            ax.plot([x, x + R * math.cos(b)], [y, y + R * math.sin(b)], color=col, lw=0.9, ls=(0, (4, 2)), zorder=3)
+        ax.add_patch(Arc((x, y), 2 * R, 2 * R, theta1=a0 - k['th'] / 2, theta2=a0 + k['th'] / 2, color=col, lw=0.9, zorder=3))
+        fl = 0.35 if c[6] else 0.45
+        ax.annotate('', (x + fl * R * math.cos(a), y + fl * R * math.sin(a)), (x, y), zorder=6,
+                    arrowprops=dict(arrowstyle='-|>,head_length=0.8,head_width=0.45', color=col, lw=2.4))
+        simbolo(ax, x, y, a, col)
+        ax.annotate(c[0], (x, y), (p[0] - 22 * dx / L, p[1] - 22 * dy / L), fontsize=6.3, fontweight='bold',
+                    color='white', ha='center', va='center', zorder=8,
+                    bbox=dict(boxstyle='round,pad=0.2', fc=col, ec='black', lw=0.5))
 
 
 def main():
@@ -118,7 +140,7 @@ def main():
         t.text(x, y, s, transform=t.transAxes, va='top', **k); y -= dy
     tx('CÁMARAS EXTERIORES (BULLET)', fontsize=10, fontweight='bold', color='#1f3f78', dy=0.03)
     tx('Cámara de referencia: 5 MP, varifocal 3,0–8,5 mm, IR. Objetivo 80 px/m (perímetro y fachadas).', fontsize=6.6, dy=0.017)
-    tx('Cono dibujado hasta la distancia en la que se garantizan 80 px/m. Azul: fachada · Rojo: báculo.', fontsize=6.6, dy=0.03)
+    tx('Flecha: eje de visión. Cono: ángulo y alcance. Fachadas: franja perimetral de 8 m, vista desde los dos extremos. Azul: fachada · Rojo: báculo.', fontsize=6.6, dy=0.03)
     cols = (0, 0.1, 0.25, 0.34, 0.44, 0.53, 0.62, 0.73, 0.85)
     for c, h in zip(cols, ('Id', 'Montaje', 'Alt. m', 'Dist. m', 'Ángulo', 'Focal', 'px/m', 'px/m fin', 'Cable m')):
         t.text(c, y, h, transform=t.transAxes, va='top', fontsize=6.4, fontweight='bold')
