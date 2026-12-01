@@ -15,6 +15,14 @@ Solo se actúa en lo nuevo o modificado (`planos/alcance/`, decisiones del 01/12
 - **SCI:** solo los puntos del Apéndice 8 de producción. El edificio queda en el sistema de control existente (SAMPOL); integración por partida alzada.
 - Inventario de partida: `scripts/dim/build_inventario.py` → `datos/salida/PTT4_Inventario_alcance.xlsx`.
 
+### 0.2 Control de accesos: criterio según comentarios de Aena (pendiente de confirmar)
+- #663: UCA solo en puertas con lector; cuartos técnicos con llave electrónica (abre y cierra solo desde fuera, manilla antipánico dentro); lector recomendado en zonas de paso o salas con más de una salida; mantener la filosofía de control de accesos de la planta actual.
+- #666: cuartos eléctricos y de rack con llave electrónica y estación de carga en la planta. #280: todos los cuartos técnicos con llave electrónica.
+- Por prevalencia (comentario literal > CE4), CT, CGBT, sala de racks, alta temperatura y bombas pasan a tipo B. Esto contradice la tipología A de CE4 para esas salas y la propuesta del usuario de lector en todas las puertas.
+- UCA de 4 puertas (CE4 A6), pero se cuentan por reparto geográfico, no por capacidad.
+- Choque a resolver: #663 describe la puerta con UCA como «tarjetero + electroimán y/o pulsador verde»; la decisión del 01/12 (CE4 A2) prohíbe electroimanes y pulsadores.
+- Otros comentarios que hay que dejar resueltos: #664 (intrusión: contactos en todos los accesos, volumétricos y teclados), #665 (cámaras existentes/nuevas diferenciadas y perímetro completo), #848 (capacidad de grabación: se resuelve con el NVR local), #875 (cerrajería), #817 (puerta del vallado LA/LT), #439 (edificio anejo), #43 (elementos BIM fuera del Anexo B).
+
 ### 0.1 Dudas abiertas con el usuario
 - Plano o descripción del sótano de bombas (galerías y puertas).
 - ¿Uno o dos racks en la sala de racks (R01/R02 de 800×800 caben: la sala mide unos 3,9 × 4,9 m)?
