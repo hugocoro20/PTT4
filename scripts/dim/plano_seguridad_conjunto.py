@@ -60,6 +60,10 @@ SIRENAS = [('SI-01', (288, 580), 'Sala de bombas', 'Interior'), ('SI-02', (1338,
            ('SE-01', (378, 533), 'Sala de bombas', 'Exterior con baliza, fachada norte'),
            ('SE-02', (1420, 531), 'Edificio principal', 'Exterior con baliza, fachada norte')]
 
+# Minidomos de escalera (CE4: una cámara por escalera y planta; 125 px/m en circulaciones)
+ESCALERAS = [('CI-ESC-01', (466, 627), (414, 686), 'Sala de bombas', 'Escalera al sótano, planta baja: desde la esquina del núcleo hacia el tramo'),
+             ('CI-ESC-02', None, None, 'Sótano de bombas', 'Escalera, planta sótano: posición a la espera del plano')]
+
 EJES_X = {'A': 289, 'C': 471, 'D': 516, 'E': 631, 'F': 749, 'G': 866, 'H': 983, 'I': 1075, 'J': 1167,
           'K': 1260, 'L': 1352, 'M': 1366, 'N': 1467, 'O': 1569, 'P': 1671}
 FILAS_BOM = {'1': 540, '2': 568, '3': 638, '4': 707, '5': 776, '6': 804}
@@ -164,6 +168,14 @@ def capa(ax, region, MD):
         ax.add_patch(Circle((x, y), 2.2, fc=col, ec='none', zorder=8))
         ax.text(x, y + 8, m['id'][3:] if m['nivel'] == 'ok' else m['id'][3:] + ' (' + m['montaje'] + ')',
                 fontsize=4.5, color=col, ha='center', va='top', zorder=8)
+    # minidomos de escalera
+    for e_id, pos, mira, _, _ in ESCALERAS:
+        if not pos or not dentro(*pos): continue
+        (x, y), (px, py) = pos, mira
+        a0 = math.degrees(math.atan2(py - y, px - x))
+        ax.add_patch(Wedge((x, y), math.hypot(px - x, py - y), a0 - 30, a0 + 30, fc=CIAN, alpha=0.12, ec=CIAN, lw=0.5, ls=':', zorder=3))
+        ax.add_patch(Circle((x, y), 5.5, fc='white', ec=CIAN, lw=1.6, zorder=7)); ax.add_patch(Circle((x, y), 2.2, fc=CIAN, ec='none', zorder=8))
+        ax.text(x + 8, y - 6, e_id[3:], fontsize=4.5, color=CIAN, ha='left', va='bottom', zorder=8)
     # UCA y sus puertas
     for u, ((x, y), sala, _) in UCAS.items():
         if not dentro(x, y): continue
@@ -219,7 +231,7 @@ def main():
     hojas = sum((p[4] or 1) for p in PUERTAS if p[0] in POS)
     ok = [m for m in MD if m['nivel'] == 'ok']; rev = [m for m in MD if m['nivel'] != 'ok']
     for s in (f'Puertas: {nA} con lector, {nB} con llave electrónica · {hojas} contactos · {len(UCAS)} UCA · 1 estación de carga',
-              f'Cámaras: {len(CAMARAS)} bullet exteriores + {len(MD)} minidomos interiores = {len(CAMARAS) + len(MD)}',
+              f'Cámaras: {len(CAMARAS)} bullet exteriores + {len(MD)} minidomos en puertas + {len(ESCALERAS)} en escalera (P00 y sótano) = {len(CAMARAS) + len(MD) + len(ESCALERAS)}',
               f'Intrusión: {len(VOLUMETRICOS)} volumétricos + {hojas} contactos = {len(VOLUMETRICOS) + hojas} zonas → {math.ceil((len(VOLUMETRICOS) + hojas) / 8)} módulos de 8',
               f'{len(TECLADOS)} teclados · {sum(1 for s in SIRENAS if s[0].startswith("SI"))} sirenas interiores · {sum(1 for s in SIRENAS if s[0].startswith("SE"))} exteriores'):
         tx('•  ' + s, fontsize=6.5, dy=0.02)
@@ -262,6 +274,9 @@ def main():
     for m in MD:
         ws.append([m['id'], 'CCTV', 'Minidomo interior 5 MP', m['sala'], eje(m['x'], m['y']), m['montaje'].capitalize(), 2.7,
                    'Switch de seguridad (PoE)', 'Propuesta', f"Enfrentado a {m['puerta']}; {m['d']:.1f} m, {m['ang']:.0f}°, {m['dens']} px/m"])
+    for e_id, pos, _, sala, obs in ESCALERAS:
+        ws.append([e_id, 'CCTV', 'Minidomo interior 5 MP', sala, eje(*pos) if pos else 'Sin plano', 'Pared', 2.7,
+                   'Switch de seguridad (PoE)', 'Propuesta', obs])
     for v in VOLUMETRICOS:
         ws.append([v[0], 'Intrusión', 'Volumétrico triple tecnología con antienmascaramiento', v[1], eje(*v[2]), 'Pared', 2.3,
                    'Módulo de 8 entradas', 'Cerrado', f'Apunta a {v[3]}'])
