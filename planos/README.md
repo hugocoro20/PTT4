@@ -13,3 +13,5 @@ Copia de solo lectura. El original está en ACC u OneDrive.
 Planos ICO P00-0301 y P10-0302 con el alcance marcado en rojo: solo se actúa en lo nuevo o modificado.
 - P00: sala de bombas (también tiene sótano), sala de racks, CT, CGBT y sala de alta temperatura. La zona tachada en negro queda fuera.
 - P10: solo sirve para distinguir el nivel de los elementos; se ven las cámaras exteriores de la sala de bombas, que también hay que cambiar.
+- `patio_exterior_situacion.png`: patio exterior de instalaciones (sin cubrir, cerrado con vallado) a lo largo de la fachada este (eje P), desde el CT (fila 20) hasta el final de alta temperatura (fila 48). No está dibujado en los planos del PCP. Medido sobre el croquis: unos 56 m de largo y unos 16 m de fondo (a confirmar).
+- `patio_exterior_referencia_otro_proyecto.png`: imagen 3D de otro proyecto, solo como referencia del tipo de cerramiento (paneles de lamas y escaleras a las puertas de fachada).
