@@ -24,7 +24,9 @@ Para colocar los elementos puerta a puerta hacen falta los nombres de los locale
 - **Planos de ACC** (`03_WIP\PTT4\04_DRA\INS\PDF`): son solo de instalaciones. Las plantas ICO P00 0301 y P10 0302, IEL, PCI, SAN y CLI traen la retícula (ejes A–Q / 1–48) y los muros, pero **ningún nombre de local**.
 - **DWG de arquitectura**: están en `OneDrive T4\PTT4\Archivos orden\DOCUMENTO Nº02. PLANOS\02.01_ARQUITECTURA\`. Son AutoCAD 2018 (AC1032) y no se pueden abrir en el entorno de Claude. LibreOffice no los lee y la compilación de libredwg está bloqueada.
 
-**Acción del usuario:** exportar a PDF desde AutoCAD los cuatro planos siguientes y dejarlos en `OneDrive T4\PTT4\PLANOS\` (o subirlos al hilo):
+**Planos ya en el repo (01/12):** `planos/pdf_instalaciones/` contiene ICO P00-0301 y P10-0302 (Distribución de telecomunicaciones) e IEL P00/P10.
+
+**Acción del usuario:** exportar a PDF desde AutoCAD los cuatro planos siguientes y subirlos al repo en `planos/pdf_arquitectura/` (o dejarlos en `OneDrive T4\PTT4\PLANOS\`):
 1. `PTT4-AYEL-PCP-PTT4-PL-ARQ-GEN-GEN-0001-V00-EDIFANEXPLANT` (edificio anejo)
 2. `PTT4-AYEL-PCP-PTT4-PL-ARQ-GEN-GEN-0004-V00-EDIFEXISTPLANT` (edificio existente)
 3. `PTT4-AYEL-PCP-PTT4-PL-ARQ-GEN-GEN-0003-V00-AEROTERPLANTALZADSECC` (aerotermia)

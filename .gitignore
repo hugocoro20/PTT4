@@ -17,3 +17,4 @@ Thumbs.db
 # Excepción: documentación de entrada seleccionada (solo lectura, no se edita en el repo)
 !ayeus/**
 !teleco/**
+!planos/**
