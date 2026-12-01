@@ -1,0 +1,15 @@
+# Entregables Office/PDF generados: se regeneran con los scripts y viven en OneDrive/ACC
+*.docx
+*.pdf
+*.presto
+*.PrestoBackup
+*.dwg
+*.rvt
+*.nwc
+# Temporales
+~$*
+__pycache__/
+*.pyc
+prod2.json
+.DS_Store
+Thumbs.db
