@@ -1,7 +1,9 @@
-import openpyxl
+import openpyxl, sys
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[2]
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
-src="/mnt/user-data/uploads/PTT4/38-IT/PCD/0. Comentarios DIC PCP/REVISION_PTT4_Integrado_clasificado_rev1711.xlsx"
-inc="/mnt/user-data/uploads/PTT4/90_INC/01-PCD/MAD_DIN260-23_PRO1349_PTT4_Incidencias.xlsx"
+src=str(ROOT/"ayeus/01_comentarios/REVISION_PTT4_Integrado_clasificado_rev1711.xlsx")
+inc=str(ROOT/"ayeus/01_comentarios/MAD_DIN260-23_PRO1349_PTT4_Incidencias.xlsx")
+OUT=sys.argv[1] if len(sys.argv)>1 else str(ROOT/"datos/salida/PTT4_Comentarios_COM_SEG_SCI_para_BIM.xlsx")
 m={}
 for r in openpyxl.load_workbook(src,read_only=True,data_only=True)['PCP'].iter_rows(values_only=True):
     if r and r[-1] and str(r[-1]).startswith('#'): m.setdefault(str(r[-1]).split(',')[0].strip(), r)
@@ -78,5 +80,5 @@ sheet(ws4,['Fichero','Contenido','Uso'],[
  ('ACC 03_WIP/PTT4/99_TEM/abernaber/ABR. Comentarios al modelo de instalaciones para PCP PTT4.xlsx','Comentarios al modelo de valvulería (climatización)','No afecta a COM/SEG/SCI'),
  ('ACC #880 Comentarios MAD SEG / #881 Comentarios MAD TIC','Comentarios en adjuntos de ACC','No revisados: los adjuntos no están en las carpetas sincronizadas'),
 ],[80,60,45])
-wb.save('/mnt/project-files/PTT4/BIM/PTT4_Comentarios_COM_SEG_SCI_para_BIM.xlsx')
+wb.save(OUT)
 print('ok')

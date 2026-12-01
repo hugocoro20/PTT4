@@ -1,8 +1,9 @@
 import openpyxl, copy, sys
 from openpyxl.utils import get_column_letter as L
-REF="/mnt/user-data/uploads/TELECOMUNICACIONES - TELECO/T4/PTT4/05 PCD/Trabajando comunicaciones/ref/PTT4S_Listado_de_puntos.xlsx"
-SRC="/mnt/user-data/uploads/TELECOMUNICACIONES - TELECO/T4/PTT4/Apéndice X. Listado de puntos.xlsx"
-OUT=sys.argv[1]
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[2]
+REF=str(ROOT/"teleco/PTT4S_referencia/PTT4S_Listado_de_puntos.xlsx")
+SRC=str(ROOT/"teleco/PTT4_pcp/Apéndice X. Listado de puntos.xlsx")
+OUT=sys.argv[1] if len(sys.argv)>1 else str(ROOT/"datos/salida/PTT4_Listado_de_puntos.xlsx")
 wb=openpyxl.load_workbook(REF)
 ws=wb['EDIFICIO']
 NC=13

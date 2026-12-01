@@ -5,7 +5,8 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.utils import get_column_letter
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'PTT4_Dimensionado_SEG_COM_MEG.xlsx'
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[2]
+OUT = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / 'datos/salida/PTT4_Dimensionado_SEG_COM_MEG_calculos.xlsx')
 wb = Workbook()
 H = Font(bold=True, color='FFFFFF'); HF = PatternFill('solid', fgColor='1F3864')
 SF = PatternFill('solid', fgColor='D9E1F2'); IN = PatternFill('solid', fgColor='FFF2CC')
