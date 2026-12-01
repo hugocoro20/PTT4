@@ -61,7 +61,8 @@ wb.remove(wb.active)
 ws = sheet('Entradas', [62, 14, 10, 70], ['Dato de partida', 'Valor', 'Ud', 'Origen / estado'])
 section(ws, 'Videovigilancia (inventario del alcance, 01/12: datos/salida/PTT4_Elementos_seguridad_P00.xlsx)')
 row(ws, 'Minidomos interiores conectados al rack', 12, 'ud', 'Uno enfrentado a cada puerta fuera de bombas (racks, CT, CGBT, alta temperatura)', 'n_domo', 'in')
-row(ws, 'Cámaras bullet exteriores conectadas al rack', 8, 'ud', 'CE-09 a CE-16. CE-12, CE-14 y CE-15 superan 90 m: pendiente de solución', 'n_bul_r02', 'in')
+row(ws, 'Cámaras bullet exteriores conectadas al rack', 5, 'ud', 'CE-09, CE-10, CE-11, CE-13 y CE-16', 'n_bul_r02', 'in')
+row(ws, 'Cámaras bullet a la caja de campo de alta temperatura (P/48)', 3, 'ud', 'CE-12, CE-14 y CE-15: a más de 90 m del rack', 'n_bul_cs', 'in')
 row(ws, 'Cámaras bullet exteriores conectadas al armario de bombas', 8, 'ud', 'CE-01 a CE-08 (criterio N5, puntos a más de 90 m)', 'n_bul_am', 'in')
 row(ws, 'Minidomos conectados al armario de bombas', 4, 'ud', 'BOM-01, BOM-02 y escalera en planta baja y sótano', 'n_domo_am', 'in')
 row(ws, 'Equipos de seguridad por cobre en el armario de bombas (UCA-1, módulo IP de intrusión)', 2, 'ud', '', 'n_eq_am', 'in')
@@ -82,14 +83,15 @@ row(ws, 'Zonas de megafonía', "='Megafonia_zonas'!H11", 'ud', 'Una por sala has
 row(ws, 'Potencia de la zona mayor', "='Megafonia_zonas'!J11", 'W', '', 'P_zona_max')
 section(ws, 'Red y tomas')
 row(ws, 'Tomas dobles IT al rack (racks, CT, CGBT, alta temperatura)', 4, 'ud', 'Una por sala: mantenimiento y teléfono', 'n_toma_IT', 'in')
-row(ws, 'Tomas dobles IT en bombas (planta baja 1 + sótano 4), al armario de bombas', 5, 'ud', 'Criterio C5', 'n_toma_IT_b', 'in')
-row(ws, 'Enlaces OT a cuadros de control en bombas, al armario de bombas', 2, 'ud', 'Provisional hasta cerrar el SCI de producción', 'n_enl_OT_b', 'in')
+row(ws, 'Tomas dobles IT en bombas', 0, 'ud', 'En bombas solo seguridad (usuario, 01/12). C5 era propio de CE4', 'n_toma_IT_b', 'in')
+row(ws, 'Enlaces OT a cuadros de control en bombas (fibra directa desde R01, nunca al armario de seguridad)', 0, 'ud', 'Pendiente: confirmar si hay cuadros del SCI en bombas', 'n_enl_OT_b', 'in')
 row(ws, 'Tomas dobles OT (puestos de operación)', 0, 'ud', 'Sin sala de control en el alcance', 'n_toma_OT', 'in')
 row(ws, 'Enlaces OT a cuadros de control del SCI nuevo', 4, 'ud', 'Provisional hasta cerrar el SCI de producción', 'n_enl_OT', 'in')
 row(ws, 'Teléfonos IP en el edificio principal', 2, 'ud', 'Criterio T2: CT (MT) y CGBT (BT)', 'n_tel', 'in')
-row(ws, 'Teléfonos IP en bombas', 1, 'ud', 'Criterio T2: sótano', 'n_tel_b', 'in')
+row(ws, 'Teléfonos IP en bombas', 0, 'ud', 'Sin personal habitual en el sótano (T2 se aplica por uso)', 'n_tel_b', 'in')
 row(ws, 'Equipos de seguridad en el rack por cobre (UCA-2/3, central, megafonía, NVR, módulo IP)', '=2+1+1+1+1', 'ud', '', 'n_scsf_eq')
-row(ws, 'Distancia rack – armario de bombas (fibra 24 FO con grupos por dominio)', 100, 'm', 'Estimada por la bandeja de P10 con subidas y bajadas', 'L_am', 'in')
+row(ws, 'Distancia R02 – armario de bombas (fibra de seguridad)', 100, 'm', 'Estimada por la bandeja de P10 con subidas y bajadas', 'L_am', 'in')
+row(ws, 'Distancia R02 – caja de campo de alta temperatura (fibra)', 110, 'm', 'Estimada sobre plano', 'L_cs', 'in')
 row(ws, 'Longitud troncal más larga a la RMS', 1200, 'm', 'Estimada; se mide en el trazado', 'L_tronc', 'in')
 
 # ---------------------------------------------------------------- CCTV
@@ -109,7 +111,7 @@ for d, uso in [(80, 'Detectar: perímetro y viales'), (125, 'Observar: circulaci
     for col in range(2, 5):
         ws.cell(ws.max_row, col).number_format = '0.0'
 section(ws, 'Grabación (H.265, 12 ips, 4 Mbit/s, 30 días continuos)')
-row(ws, 'Cámaras totales', '=n_domo+n_bul_r02+n_bul_am+n_domo_am', 'ud', '', 'n_cam', 'res')
+row(ws, 'Cámaras totales', '=n_domo+n_bul_r02+n_bul_am+n_domo_am+n_bul_cs', 'ud', '', 'n_cam', 'res')
 row(ws, 'Tasa por cámara', 4, 'Mbit/s', 'Se verifica en escena real', 'tasa', 'in')
 row(ws, 'Días de conservación', 30, 'd', 'Máximo admitido', 'dias', 'in')
 row(ws, 'Almacenamiento por cámara', '=tasa*1E6*86400*dias/8/1E12', 'TB', 'C = 4·10⁶·86.400·30/8 = 1,296 TB', 'C_cam')
@@ -138,8 +140,9 @@ row(ws, 'Puertos PoE armario de bombas', '=n_bul_am+n_domo_am', 'ud', '', 'p_am'
 row(ws, 'Puertos activos armario de bombas (+ UCA y módulo IP)', '=p_am+n_eq_am', 'ud', '', 'p_am_t')
 row(ws, 'Switch armario de bombas', '=IF(p_am_t<=6,8,16)', 'puertos', '+ 2 SFP de enlace', None, 'res')
 row(ws, 'Presupuesto PoE armario de bombas (+20 %)', '=p_am*15.4*1.2', 'W', '', None, 'res')
-row(ws, 'Switch IT armario de bombas (tomas + teléfono)', '=IF(n_toma_IT_b+n_tel_b<=6,8,16)', 'puertos', 'PoE+ para el teléfono; 2 SFP de enlace', None, 'res')
-row(ws, 'Switch OT armario de bombas', 8, 'puertos', '8p + 2 SFP; sin conexión con los otros dominios', None, 'res')
+section(ws, 'Caja de campo de alta temperatura (P/48) – electrónica dedicada de seguridad')
+row(ws, 'Switch industrial', 4, 'puertos', '4p PoE+ y 1 SFP monomodo; fibra desde R02', None, 'res')
+row(ws, 'Presupuesto PoE caja de campo (+20 %)', '=n_bul_cs*15.4*1.2', 'W', 'Alimentación desde el circuito del SAI centralizado', 'poe_cs', 'res')
 section(ws, 'R01 – switches IT y OT (separados, sin parcheo cruzado)')
 row(ws, 'Puertos IT activos (1 por toma doble + teléfonos en 2.ª boca)', '=n_toma_IT+n_tel', 'ud', '', 'p_it')
 row(ws, 'Switch IT', '=IF(p_it<=20,24,48)', 'puertos', 'PoE+ para teléfonos clase 2', None, 'res')
@@ -157,16 +160,16 @@ row(ws, 'Paneles SCSF 24p (×1,30)', '=CEILING(e_scsf*1.3/24,1)', 'ud', '', None
 
 # ---------------------------------------------------------------- ENERGÍA
 ws = sheet('SAI_y_energia', [62, 14, 10, 70], ['Concepto', 'Valor', 'Ud', 'Criterio'])
-section(ws, 'Armario de bombas (SAI propio 1 kVA, ≥ 20 min)')
+section(ws, 'Armario de bombas (SAI propio 750 VA, ≥ 20 min)')
 row(ws, 'Potencia cámaras (bullet 12,95 W; minidomo 6,4 W)', '=n_bul_am*12.95+n_domo_am*6.4', 'W', '', 'w_cam_am')
 row(ws, 'Potencia en PSE (rendimiento PoE 0,9)', '=w_cam_am/0.9', 'W', '', 'w_pse_am')
-row(ws, 'Total con switches (seguridad 20 W, IT 15 W, OT 15 W), teléfono, módulo IP y margen 20 %', '=(w_pse_am+20+15+15+n_tel_b*6+4)*1.2', 'W', 'La UCA-1 tiene fuente y batería propias', 'w_am', 'res')
+row(ws, 'Total con switch (20 W), módulo IP de intrusión (4 W) y margen 20 %', '=(w_pse_am+20+4)*1.2', 'W', 'La UCA-1 tiene fuente y batería propias', 'w_am', 'res')
 row(ws, 'Potencia aparente (FP 0,9)', '=w_am/0.9', 'VA', '', 'va_am', 'res')
-row(ws, 'Carga sobre SAI 1 kVA', '=va_am/1000', '%', '', None, 'res')
-row(ws, 'Energía útil batería 2×12 V 9 Ah (×0,6×0,85)', '=2*12*9*0.6*0.85', 'Wh', '', 'wh_am')
+row(ws, 'Carga sobre SAI 750 VA', '=va_am/750', '%', '', None, 'res')
+row(ws, 'Energía útil batería 2×12 V 7 Ah (×0,6×0,85)', '=2*12*7*0.6*0.85', 'Wh', '', 'wh_am')
 row(ws, 'Autonomía estimada', '=wh_am/w_am*60', 'min', 'Criterio ≥ 20 min', None, 'res')
 section(ws, 'R02 (continuidad desde el SAI centralizado; megafonía fuera de SAI)')
-row(ws, 'Switch SCSF + PoE entregada', '=60+poe_r02/1.2/0.9', 'W', 'Switch 48p 60 W', 'w_sw_r02')
+row(ws, 'Switch SCSF + PoE entregada (incluida la caja de campo de alta temperatura)', '=60+poe_r02/1.2/0.9+15+poe_cs/1.2/0.9', 'W', 'Switch 48p 60 W; switch de la caja 15 W', 'w_sw_r02')
 row(ws, 'NVR', 400, 'W', 'Valor tipo 12 discos', 'w_nvr', 'in')
 row(ws, 'Central de intrusión', 33, 'W', '', 'w_int', 'in')
 row(ws, 'Total R02 con margen 20 %', '=(w_sw_r02+w_nvr+w_int)*1.2', 'W', 'Las UCA van en pared con fuente propia', 'w_r02', 'res')
@@ -216,7 +219,7 @@ for L, P, S in [(130, 180, 1.5), (150, 180, 1.5), (70, 270, 1.5), (40, 45, 1.5)]
 
 # ---------------------------------------------------------------- BANDEJAS
 ws = sheet('Bandejas', [40, 12, 12, 12, 14, 14, 30], ['Tramo', 'Cat6A (ud)', 'FO 24F (ud)', 'Útil (mm²)', 'Ocupación 7,5 mm', 'Ocupación 8 mm', 'Criterio'])
-for t, n, f in [('Salida de la sala de racks (tramo común existente del PCP)', 47, 4), ('Ramal CT / CGBT y fachada norte', 22, 0), ('Ramal alta temperatura y patio', 18, 0), ('Ramal a bombas por P10 (solo fibra)', 0, 2)]:
+for t, n, f in [('Salida de la sala de racks (tramo común existente del PCP)', 47, 4), ('Ramal CT / CGBT y fachada norte', 22, 0), ('Ramal alta temperatura y patio', 18, 0), ('Ramal a bombas por P10 (solo fibra de seguridad)', 0, 1)]:
     r = ws.max_row + 1
     ws.append([t, n, f, 12000, f'=(B{r}*PI()*7.5^2/4+C{r}*PI()*10^2/4)/D{r}', f'=(B{r}*PI()*8^2/4+C{r}*PI()*10^2/4)/D{r}', 'Bandeja 200×60 con separadores; ≤ 60 %'])
     for col in (2, 3, 4):
@@ -226,7 +229,7 @@ for t, n, f in [('Salida de la sala de racks (tramo común existente del PCP)', 
 
 # ---------------------------------------------------------------- FIBRA
 ws = sheet('Fibra', [62, 14, 10, 70], ['Concepto', 'Valor', 'Ud', 'Criterio'])
-for nm, L in [('Troncal a la RMS', 'L_tronc'), ('Enlace rack – armario de bombas', 'L_am')]:
+for nm, L in [('Troncal a la RMS', 'L_tronc'), ('Enlace R02 – armario de bombas', 'L_am'), ('Enlace R02 – caja de campo de alta temperatura', 'L_cs')]:
     section(ws, nm)
     row(ws, 'Atenuación a 1.310 nm (0,4 dB/km + 2 conectores 0,5 + 4 empalmes 0,1)', f'={L}/1000*0.4+2*0.5+4*0.1', 'dB', 'Límite NRTC 2,5 dB', None, 'res')
     row(ws, 'Atenuación a 1.550 nm (0,3 dB/km)', f'={L}/1000*0.3+2*0.5+4*0.1', 'dB', '', None, 'res')
@@ -272,14 +275,12 @@ ws.append(['Proyectores = área / (0,5 × alcance²): cobertura útil de un proy
 ws.append(['H11 = zonas · I11 = carga conectada · J11 = zona mayor (se usan en la hoja Entradas).'])
 
 # ---------------------------------------------------------------- ARMARIO DE BOMBAS
-ws = sheet('Alzado_armario_bombas', [10, 70], ['U', 'Armario de comunicaciones del edificio de bombas (24U 600×600): tres dominios separados'])
-for u, d in [(1, 'SEGURIDAD · Repartidor FO (grupo de fibras de seguridad)'), (1, 'SEGURIDAD · Panel 24p Cat6A (minidomos)'), (1, 'Organizador'),
-             (1, 'SEGURIDAD · Switch 16p PoE+ y 2 SFP'), (2, 'SEGURIDAD · Módulo IP de intrusión y fuente supervisada en bandeja'), (1, 'Reserva'),
-             (1, 'IT · Repartidor FO (grupo de fibras IT)'), (1, 'IT · Panel 24p Cat6A (tomas)'), (1, 'Organizador'), (1, 'IT · Switch 8p PoE+ y 2 SFP'), (1, 'Reserva'),
-             (1, 'OT · Repartidor FO (grupo de fibras OT)'), (1, 'OT · Switch 8p y 2 SFP'), (1, 'Reserva'),
-             (2, 'Regletas: 2 ininterrumpidas + 1 normal'), (2, 'SAI 1 kVA (autonomía ≥ 20 min)'), (1, 'Bandeja de ventilación'), (4, 'Reserva')]:
+ws = sheet('Alzado_armario_bombas', [10, 70], ['U', 'Armario mural de seguridad del edificio de bombas (12U 600×600)'])
+for u, d in [(1, 'Repartidor FO de seguridad 12 LC (enlace con R02)'), (1, 'Panel 24p Cat6A (minidomos)'), (1, 'Organizador'),
+             (1, 'Switch de seguridad 16p PoE+ y 2 SFP'), (1, 'Organizador'), (2, 'Módulo IP de intrusión y fuente supervisada en bandeja'),
+             (1, 'PDU'), (2, 'SAI 750 VA'), (2, 'Reserva')]:
     ws.append([u, d])
-ws.append([f'=SUM(A2:A{ws.max_row})', 'U ocupadas de 24']); ws.cell(ws.max_row, 1).font = B
+ws.append([f'=SUM(A2:A{ws.max_row})', 'U ocupadas de 12']); ws.cell(ws.max_row, 1).font = B
 
 # ---------------------------------------------------------------- CRITERIOS
 ws = wb.create_sheet('Criterios', 0)
