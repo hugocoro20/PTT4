@@ -30,7 +30,10 @@ scripts/
 datos/
   entrada/              Ficheros de entrada ligeros (vacío: ver nota)
   salida/               Excel generados/de trabajo (listado, partida CT SIGIDEL, comentarios BIM)
+ayeus/                  Selección de ACC (comentarios DIC, BEP, planos PCP COM, electricidad, ref. SAMPOL)
+teleco/                 Selección de OneDrive Teleco (PCP PTT4, referencia PTT4S, referencia CE4)
 ```
+`ayeus/` y `teleco/` son copias de solo lectura de los documentos de entrada; cada una tiene su README con el origen. No se editan aquí.
 
 ## Cómo regenerar
 Requisitos: Python 3.10+, `pip install python-docx openpyxl pillow matplotlib`.
@@ -50,7 +53,7 @@ python scripts/listado/build_listado.py <salida.xlsx>
 2. **Una rama por cuenta y tarea**, con prefijo de disciplina: `com/racks-ce4`, `sci/listado-produccion`, `bim/comentarios`…
 3. Antes de empezar: `git pull origin main` y crear la rama. Al terminar: push y Pull Request a `main`; el otro revisa y fusiona.
 4. Evitar que las dos cuentas editen el mismo script a la vez (COM y SCI son independientes, el listado es compartido: coordinar).
-5. Los .docx/.pdf generados **no se suben** (`.gitignore`); se copian a `05 PCD\Trabajando comunicaciones` en OneDrive.
+5. Los .docx/.pdf generados **no se suben** (salvo la documentación de entrada en `ayeus/` y `teleco/`) (`.gitignore`); se copian a `05 PCD\Trabajando comunicaciones` en OneDrive.
 6. Las decisiones de diseño que cambien criterio se anotan en `docs/` en el mismo PR.
 
 ## Reglas de redacción de entregables

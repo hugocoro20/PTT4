@@ -13,3 +13,7 @@ __pycache__/
 prod2.json
 .DS_Store
 Thumbs.db
+
+# Excepción: documentación de entrada seleccionada (solo lectura, no se edita en el repo)
+!ayeus/**
+!teleco/**
