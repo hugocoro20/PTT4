@@ -78,12 +78,17 @@ def calc(c):
     return dict(dist=dist, alcance=alcance, th=th, f=f, dens=dens, dens_fin=dens_fin, ang=ang, cable=cable)
 
 
+def oscurecer(im, k=2.6):
+    """Refuerza las líneas grises del plano: cada píxel se aleja del blanco k veces."""
+    return im.convert('RGB').point(lambda v: max(0, int(255 - (255 - v) * k)))
+
+
 def fondo(ax, box, dpi=200):
     x0, y0, x1, y1 = box
     pag = pymupdf.open(PDF)[0]
     xr = min(x1, 1865)  # a partir de aquí está el cajetín del plano
     pix = pag.get_pixmap(clip=pymupdf.Rect(x0, y0, xr, y1), dpi=dpi)
-    ax.imshow(Image.open(io.BytesIO(pix.tobytes('png'))), extent=(x0, xr, y1, y0), alpha=0.5)
+    ax.imshow(oscurecer(Image.open(io.BytesIO(pix.tobytes('png')))), extent=(x0, xr, y1, y0))
     ax.set_xlim(x0, x1); ax.set_ylim(y1, y0); ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect('equal')
 
 

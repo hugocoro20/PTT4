@@ -16,6 +16,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
 from build_inventario import PUERTAS  # noqa: E402
+from plano_camaras_exteriores import oscurecer  # noqa: E402
 
 PDF = ROOT / 'planos/pdf_instalaciones/PTT4-AYEL-PCP-GEN-PL-INS-ICO-P00-0301-V00-DISTRIBUCION.pdf'
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'datos/salida/PTT4_Plano_puertas_accesos_P00'
@@ -56,7 +57,7 @@ def recorte(box, dpi=220):
 
 def ventana(ax, clave):
     (x0, y0, x1, y1), titulo = VENTANAS[clave]
-    ax.imshow(recorte((x0, y0, x1, y1)), extent=(x0, x1, y1, y0), alpha=0.55)
+    ax.imshow(oscurecer(recorte((x0, y0, x1, y1))), extent=(x0, x1, y1, y0))
     ax.set_xlim(x0, x1); ax.set_ylim(y1, y0); ax.set_xticks([]); ax.set_yticks([])
     ax.set_title(titulo, fontsize=8, loc='left', color='#1f3f78', fontweight='bold')
     for p in PUERTAS:
