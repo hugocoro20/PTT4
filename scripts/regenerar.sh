@@ -10,5 +10,6 @@ python3 scripts/sci/build_anejo.py
 python3 scripts/com/build_com.py
 python3 scripts/listado/build_listado.py
 python3 scripts/dim/build_dim.py
+python3 scripts/dim/build_inventario.py
 python3 scripts/bim/build_comentarios_bim.py
 echo "Entregables regenerados en $S/"

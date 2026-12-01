@@ -6,6 +6,23 @@ Traspaso del 01/12/2026. Este documento permite continuar el trabajo sin el cont
 - `docs/criterios/CE4_CRITERIOS_DIMENSIONADO_PARA_PTT4.md`: criterios.
 - `docs/dimensionado/solucion_PTT4.md`: resultados del dimensionado.
 
+## 0. Alcance redefinido el 01/12/2026 (prevalece sobre lo que sigue)
+
+Solo se actúa en lo nuevo o modificado (`planos/alcance/`, decisiones del 01/12 en `docs/decisiones.md`):
+- **Zonas con todos los sistemas** (CCTV, accesos, intrusión, megafonía de evacuación, tomas, bandejas): sala de bombas (P00 + sótano), CT, CGBT, alta temperatura y sala de racks.
+- **Fuera:** zona tachada M–P / 29–38. Aerotermia y edificio anejo no están marcados (a confirmar si salen; ver apartado 0.1).
+- **CCTV exterior:** nueva vigilancia perimetral del edificio de bombas y de la zona de alta temperatura. NVR en el rack de la sala de racks.
+- **SCI:** solo los puntos del Apéndice 8 de producción. El edificio queda en el sistema de control existente (SAMPOL); integración por partida alzada.
+- Inventario de partida: `scripts/dim/build_inventario.py` → `datos/salida/PTT4_Inventario_alcance.xlsx`.
+
+### 0.1 Dudas abiertas con el usuario
+- Plano o descripción del sótano de bombas (galerías y puertas).
+- ¿Uno o dos racks en la sala de racks (R01/R02 de 800×800 caben: la sala mide unos 3,9 × 4,9 m)?
+- ¿Aerotermia (AM-01) y edificio anejo quedan fuera?
+- ¿Puesto de supervisión propio del SCI nuevo o solo a través del sistema existente?
+- ¿Sigue la partida de integración del CT en SIGIDEL?
+- Apéndice 8: rótulo «Terminal 4 Satélite» en el total, cabecera «Apéndice 4», falta la columna de integración.
+
 ## 1. Dónde estamos
 
 | Entregable / tarea | Estado | Dónde |
