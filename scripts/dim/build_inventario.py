@@ -32,12 +32,11 @@ ZONAS = [
 
 PUERTAS = [
     # id, zona, eje, comunica con, hojas, ext/int, en PCP, tipología, grupo UCA, cámara enfrentada, observaciones
-    ('BOM-01', 'BOM', 'A / 3–4', 'Exterior (fachada oeste)', 2, 'Exterior', 'Cerradura + 2 contactos', 'A', 'UCA-1', 1, 'A confirmar si es salida de evacuación.'),
-    ('BOM-02', 'BOM', 'D / 3–4', 'Nave central', 1, 'Interior', 'UCA + cerradura + contacto', 'B', '', 0, 'Interior: llave electrónica.'),
-    ('BOM-03', 'BOM', 'D / 4', 'Escalera al sótano', 1, 'Interior', '—', 'D', '', 0, 'Trazo discontinuo en plano: a confirmar si es puerta.'),
+    ('BOM-01', 'BOM', 'A / 3–4', 'Exterior (fachada oeste)', 2, 'Exterior', 'Cerradura electrónica + 2 contactos', 'A', 'UCA-1', 1, 'El símbolo de cerradura electrónica del PCP no vale: lleva lector. A confirmar si es salida de evacuación.'),
+    ('BOM-02', 'BOM', 'D / 4', 'Exterior (fachada este, paso entre edificios)', 1, 'Exterior', 'UCA + cerradura electrónica + contacto', 'A', 'UCA-1', 1, 'Da al exterior (usuario, 01/12). El símbolo de cerradura electrónica del PCP no vale: lleva lector.'),
     ('BOM-S-xx', 'BOM-S', '—', 'Galerías', None, 'Interior', '—', 'B', '', 1, 'Número de puertas a la espera del plano del sótano. Cámara interior enfrentada (usuario).'),
     ('RAC-01', 'RAC', 'K / 23', 'Nave central', 1, 'Interior', '—', 'B', '', 0, 'Cuarto de rack (Aena #666).'),
-    ('CT-01', 'CT', 'M–N / 20', 'Exterior (fachada norte)', 1, 'Exterior', '—', 'A', 'UCA-2', 1, 'Junto a la esquina con M: a confirmar posición.'),
+    ('RAC-02', 'RAC', 'K–L / 20', 'Exterior (fachada norte)', 1, 'Exterior', '—', 'A', 'UCA-2', 1, 'Puerta exterior de la sala de racks.'),
     ('CT-02', 'CT', 'N–O / 20', 'Exterior (fachada norte)', 1, 'Exterior', '—', 'A', 'UCA-2', 1, ''),
     ('CT-03', 'CT', 'P / 24', 'Exterior (fachada este)', 1, 'Exterior', '—', 'A', 'UCA-2', 1, ''),
     ('CT-04', 'CT', 'M / 25', 'Nave central', 1, 'Interior', '—', 'B', '', 0, 'Cuarto eléctrico (Aena #666).'),
@@ -73,26 +72,31 @@ def hoja(ws, cab, filas, anchos):
             if isinstance(c.value, str) and 'confirmar' in c.value: c.fill = Y
     ws.freeze_panes = 'A2'
 
-wb = Workbook()
-hoja(wb.active, ['Id', 'Zona', 'Planta', 'Ejes', 'Sistemas', 'Observaciones'], ZONAS, [8, 40, 10, 14, 50, 60])
-wb.active.title = 'Zonas'
+def main():
+    wb = Workbook()
+    hoja(wb.active, ['Id', 'Zona', 'Planta', 'Ejes', 'Sistemas', 'Observaciones'], ZONAS, [8, 40, 10, 14, 50, 60])
+    wb.active.title = 'Zonas'
 
-filas = []
-for p in PUERTAS:
-    hojas = p[4] or 1
-    e = POR_TIPO[p[7]]
-    filas.append(list(p) + [e.get('lector', 0), e.get('cerradura', 0), e.get('cilindro', 0),
-                            e.get('contacto', 0) * hojas, p[9]])
-cab = ['Id', 'Zona', 'Eje', 'Comunica con', 'Hojas', 'Ext./int.', 'En PCP', 'Tipología', 'Grupo UCA', 'Cámara enfrentada', 'Observaciones',
-       'Lectores', 'Cerraduras electromecánicas', 'Cilindros electrónicos', 'Contactos', 'Cámaras']
-hoja(wb.create_sheet('Puertas'), cab, filas, [10, 8, 10, 24, 7, 10, 24, 10, 10, 10, 46, 9, 13, 13, 10, 9])
-ws = wb['Puertas']; n = ws.max_row
-ws.append(['TOTAL'] + [None] * 10 + [f'=SUM({c}2:{c}{n})' for c in 'LMNOP'])
-for c in ws[ws.max_row]: c.font = Font(bold=True)
-ucas = sorted({p[8] for p in PUERTAS if p[8]})
-ws.append(['UCA (4 puertas, por proximidad)', None, None, None, None, None, None, None, len(ucas), None, ', '.join(ucas)])
-ws.append(['Estación de carga de llaves electrónicas', None, None, None, None, None, None, None, 1, None, 'En la sala de racks (usuario, 01/12).'])
-for c in ws[ws.max_row]: c.font = Font(bold=True)
+    filas = []
+    for p in PUERTAS:
+        hojas = p[4] or 1
+        e = POR_TIPO[p[7]]
+        filas.append(list(p) + [e.get('lector', 0), e.get('cerradura', 0), e.get('cilindro', 0),
+                                e.get('contacto', 0) * hojas, p[9]])
+    cab = ['Id', 'Zona', 'Eje', 'Comunica con', 'Hojas', 'Ext./int.', 'En PCP', 'Tipología', 'Grupo UCA', 'Cámara enfrentada', 'Observaciones',
+           'Lectores', 'Cerraduras electromecánicas', 'Cilindros electrónicos', 'Contactos', 'Cámaras']
+    hoja(wb.create_sheet('Puertas'), cab, filas, [10, 8, 10, 24, 7, 10, 24, 10, 10, 10, 46, 9, 13, 13, 10, 9])
+    ws = wb['Puertas']; n = ws.max_row
+    ws.append(['TOTAL'] + [None] * 10 + [f'=SUM({c}2:{c}{n})' for c in 'LMNOP'])
+    for c in ws[ws.max_row]: c.font = Font(bold=True)
+    ucas = sorted({p[8] for p in PUERTAS if p[8]})
+    ws.append(['UCA (4 puertas, por proximidad)', None, None, None, None, None, None, None, len(ucas), None, ', '.join(ucas)])
+    ws.append(['Estación de carga de llaves electrónicas', None, None, None, None, None, None, None, 1, None, 'En la sala de racks (usuario, 01/12).'])
+    for c in ws[ws.max_row]: c.font = Font(bold=True)
 
-wb.save(OUT)
-print('ok', OUT)
+    wb.save(OUT)
+    print('ok', OUT)
+
+
+if __name__ == '__main__':
+    main()
