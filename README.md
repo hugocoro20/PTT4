@@ -23,11 +23,13 @@ docs/
   criterios/            Criterios de dimensionado (CE4)
   referencia-PTT4S/     Contexto y cambios aplicados en PTT4S
   dimensionado/         Estado de la solución y resultados del dimensionado
+  pasos-siguientes.md   Traspaso: qué está hecho, bloqueos y pasos en orden
   RUTAS.md              Dónde está todo lo que no se versiona
 scripts/
   listado/build_listado.py   Genera PTT4_Listado_de_puntos.xlsx (plantilla PTT4S + Apéndice X)
   com/build_com.py           Genera el anejo COM .docx a partir del anejo base (+ helpers, figcom)
   sci/build_anejo.py         Genera el anejo SCI .docx (+ figs.py figuras, recount2.py recuento producción)
+  bim/build_comentarios_bim.py  Extrae los comentarios COM/SEG/SCI que afectan a BIM
   dim/build_dim.py           Genera el libro de dimensionado COM/SEG/MEG con criterios CE4 (fórmulas vivas)
 datos/
   entrada/              Ficheros de entrada ligeros (vacío: ver nota)
