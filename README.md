@@ -22,11 +22,13 @@ Prevalencia: comentario literal de Aena > criterio CE4 > solución PTT4S > PCP V
 docs/
   criterios/            Criterios de dimensionado (CE4)
   referencia-PTT4S/     Contexto y cambios aplicados en PTT4S
+  dimensionado/         Estado de la solución y resultados del dimensionado
   RUTAS.md              Dónde está todo lo que no se versiona
 scripts/
   listado/build_listado.py   Genera PTT4_Listado_de_puntos.xlsx (plantilla PTT4S + Apéndice X)
   com/build_com.py           Genera el anejo COM .docx a partir del anejo base (+ helpers, figcom)
   sci/build_anejo.py         Genera el anejo SCI .docx (+ figs.py figuras, recount2.py recuento producción)
+  dim/build_dim.py           Genera el libro de dimensionado COM/SEG/MEG con criterios CE4 (fórmulas vivas)
 datos/
   entrada/              Ficheros de entrada ligeros (vacío: ver nota)
   salida/               Excel generados/de trabajo (listado, partida CT SIGIDEL, comentarios BIM)
