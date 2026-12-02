@@ -70,8 +70,8 @@ section(ws, 'Control de accesos e intrusión (decisiones del 01/12)')
 row(ws, 'Puertas con lector', 8, 'ud', 'Puertas exteriores del alcance', 'n_puerta_A', 'in')
 row(ws, 'Hojas en puertas con lector', 9, 'ud', 'BOM-01 de dos hojas', 'n_hojas_A', 'in')
 row(ws, 'UCA de 4 puertas (reparto geográfico)', 3, 'ud', 'Bombas, racks/CT/CGBT y alta temperatura', 'n_uca_in', 'in')
-row(ws, 'Puertas con cilindro electrónico', 6, 'ud', 'Puertas interiores de cuartos técnicos, eléctricos y de rack', 'n_puerta_B', 'in')
-row(ws, 'Hojas supervisadas por intrusión fuera de las puertas con lector', 7, 'ud', 'AT-02 de dos hojas', 'n_hojas_int', 'in')
+row(ws, 'Puertas con cilindro electrónico', 7, 'ud', 'Puertas interiores de cuartos técnicos, eléctricos y de rack, y puerta de galería del sótano', 'n_puerta_B', 'in')
+row(ws, 'Hojas supervisadas por intrusión fuera de las puertas con lector', 8, 'ud', 'AT-02 de dos hojas; incluye la puerta de galería del sótano', 'n_hojas_int', 'in')
 row(ws, 'Detectores volumétricos triple tecnología con antienmascaramiento', 14, 'ud', 'Uno por puerta; sin volumétrico en escalera', 'n_vol', 'in')
 row(ws, 'Teclados', 4, 'ud', 'Uno por zona de armado', 'n_tecl', 'in')
 row(ws, 'Avisadores interiores', 3, 'ud', 'Bombas, muro racks/CT y alta temperatura', 'n_sir_int', 'in')
@@ -260,10 +260,10 @@ ws = sheet('Megafonia_zonas', [30, 10, 12, 12, 10, 12, 12, 12, 12, 40, 14, 14],
 ws.append(['Sensibilidad del proyector (1 W / 1 m)', 100, 'dB', 'Supuesto; se ajusta al modelo UNE-EN 54-24 elegido'])
 ws.cell(ws.max_row, 2).fill = IN
 r0 = ws.max_row + 1
-for z, a, n, p, obs, mn in [('Bombas planta baja', 256, 85, 30, 'Bombas en marcha; dos por pared larga', 4), ('Bombas sótano', 256, 85, 30, 'Estimado: sin plano', 4),
+for z, a, n, p, obs, mn in [('Bombas planta baja', 256, 85, 30, 'Bombas en marcha; dos por pared larga', 4), ('Bombas sótano', 31, 85, 15, 'Foso de 3,00 × 10,35 m (plano EST PS1-0101)', 1),
                         ('Sala de racks', 88, 60, 7.5, 'K–L / 20–25: unos 7,3 × 12,1 m', 1), ('CT', 273, 70, 15, 'Dos en la pared norte', 2),
                         ('CGBT', 135, 65, 15, 'Uno en cada extremo (22 m de largo)', 2),
-                        ('Alta temperatura', 417, 85, 30, 'Bombas de calor en marcha; dos por pared larga, alternados', 4)]:
+                        ('Alta temperatura', 417, 93, 30, '3 bombas de calor AT, Lw 101–107 dB(A) cada una: 90–96 dB(A) en sala. Dos por pared larga, alternados; reforzar con aviso óptico', 4)]:
     r = ws.max_row + 1
     ws.append([z, a, n, f'=MAX(65,C{r}+10)', p, f'=$B$4+10*LOG10(E{r})', f'=MIN(15,10^((F{r}-D{r})/20))',
                f'=K{r}', f'=H{r}*E{r}', obs, mn, f'=CEILING(B{r}/(0.75*G{r}^2),1)'])

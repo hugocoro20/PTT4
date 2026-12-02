@@ -22,7 +22,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / 'datos/salida/PTT4_Invent
 ZONAS = [
     # id, nombre, planta, ejes, sistemas, observaciones
     ('BOM', 'Sala de bombas', 'P00', 'A–D / 1–6', 'CCTV, accesos, intrusión, megafonía, tomas, bandejas', 'Se plantea nueva; no se parte del PCP.'),
-    ('BOM-S', 'Sótano de bombas (galerías)', 'S01', 'A–D / 1–6', 'CCTV, accesos, intrusión, megafonía, tomas, bandejas', 'Sin plano. Puertas de galería tipo B con cámara interior enfrentada.'),
+    ('BOM-S', 'Sótano de bombas (galerías)', 'S01', 'A–D / 1–6', 'CCTV, accesos, intrusión, megafonía, tomas, bandejas', 'Foso de 3,00 × 10,35 m a −4,79 m (plano EST PS1-0101), conectado a la galería enterrada por su extremo norte.'),
     ('RAC', 'Sala de racks', 'P00', 'K–L / 20–25', 'Rack(s), NVR, central de intrusión, megafonía, accesos', 'Incluye la sala inferior, entre racks y CT: arquitectura la dibuja separada por error (usuario, 01/12).'),
     ('CT', 'Centro de transformación', 'P00', 'M–P / 20–25', 'CCTV, accesos, intrusión, megafonía, tomas, bandejas', ''),
     ('CGBT', 'Cuadro general de baja tensión', 'P00', 'M–P / 25–29', 'CCTV, accesos, intrusión, megafonía, tomas, bandejas', ''),
@@ -34,7 +34,7 @@ PUERTAS = [
     # id, zona, eje, comunica con, hojas, ext/int, en PCP, tipología, grupo UCA, cámara enfrentada, observaciones
     ('BOM-01', 'BOM', 'A / 3–4', 'Exterior (fachada oeste)', 2, 'Exterior', 'Cerradura electrónica + 2 contactos', 'A', 'UCA-1', 1, 'El símbolo de cerradura electrónica del PCP no vale: lleva lector. A confirmar si es salida de evacuación.'),
     ('BOM-02', 'BOM', 'D / 4', 'Exterior (fachada este, paso entre edificios)', 1, 'Exterior', 'UCA + cerradura electrónica + contacto', 'A', 'UCA-1', 1, 'Da al exterior (usuario, 01/12). El símbolo de cerradura electrónica del PCP no vale: lleva lector.'),
-    ('BOM-S-xx', 'BOM-S', '—', 'Galerías', None, 'Interior', '—', 'B', '', 1, 'Número de puertas a la espera del plano del sótano. Cámara interior enfrentada (usuario).'),
+    ('BOM-S-01', 'BOM-S', 'B–C / 1 (sótano, −4,79 m)', 'Galería enterrada', 1, 'Interior', '—', 'B', '', 1, 'Única puerta del foso del sótano. Llave electrónica, contacto y cámara enfrentada: la de la escalera (ESC-02) mira hacia ella.'),
     ('RAC-01', 'RAC', 'K / 23', 'Nave central', 1, 'Interior', '—', 'B', '', 0, 'Cuarto de rack (Aena #666).'),
     ('RAC-02', 'RAC', 'K–L / 20', 'Exterior (fachada norte)', 1, 'Exterior', '—', 'A', 'UCA-2', 1, 'Puerta exterior de la sala de racks.'),
     ('CT-02', 'CT', 'N–O / 20', 'Exterior (fachada norte)', 1, 'Exterior', '—', 'A', 'UCA-2', 1, ''),

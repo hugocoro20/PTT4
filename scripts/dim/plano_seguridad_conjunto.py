@@ -62,7 +62,7 @@ SIRENAS = [('SI-01', (430, 542), 'Sala de bombas', 'Interior'),
 
 # Minidomos de escalera (CE4: una cámara por escalera y planta; 125 px/m en circulaciones)
 ESCALERAS = [('CI-ESC-01', (466, 627), (414, 686), 'Sala de bombas', 'Escalera al sótano, planta baja: desde la esquina del núcleo hacia el tramo'),
-             ('CI-ESC-02', None, None, 'Sótano de bombas', 'Escalera, planta sótano: posición a la espera del plano')]
+             ('CI-ESC-02', None, None, 'Sótano de bombas', 'Pie de escalera en el sótano, mirando a lo largo del foso hacia la puerta de galería BOM-S-01 (unos 10 m, ≈ 410 px/m): cubre escalera y puerta')]
 
 EJES_X = {'A': 289, 'C': 471, 'D': 516, 'E': 631, 'F': 749, 'G': 866, 'H': 983, 'I': 1075, 'J': 1167,
           'K': 1260, 'L': 1352, 'M': 1366, 'N': 1467, 'O': 1569, 'P': 1671}

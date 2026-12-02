@@ -121,10 +121,10 @@ def main():
         for c, v in zip(cols, (z, sala, str(n), f'{toma:g} W', f'{alc:g} m', f'{n * toma:g} W')):
             t.text(c, y, v, transform=t.transAxes, va='top', fontsize=6.6, color=col if c == 0 else 'black')
         y -= 0.018
-    for c, v in zip(cols, ('Z2', 'Bombas sótano (sin plano)', '4', '30 W', '9.7 m', '120 W')):
+    for c, v in zip(cols, ('Z2', 'Bombas sótano (foso)', '1', '15 W', '15 m', '15 W')):
         t.text(c, y, v, transform=t.transAxes, va='top', fontsize=6.6, color='#777777')
     y -= 0.022
-    tx(f'Total P00: {tot_n} proyectores · {tot_p:g} W. Con el sótano: {tot_n + 4} proyectores · {tot_p + 120:g} W.', fontsize=7, fontweight='bold', dy=0.03)
+    tx(f'Total P00: {tot_n} proyectores · {tot_p:g} W. Con el sótano: {tot_n + 1} proyectores · {tot_p + 15:g} W.', fontsize=7, fontweight='bold', dy=0.03)
     tx('Equipo (en R02)', fontsize=8.5, fontweight='bold', dy=0.022)
     for s in ('Central UNE-EN 54-16, 6 canales (uno por zona) ≥ 150 W + amplificador de reserva ≥ 150 W.',
               'Baterías 24 V 100 Ah (≥ 93 Ah); circuito 230 V propio fuera del SAI. Activación por interfaz cableada supervisada.',
@@ -141,7 +141,7 @@ def main():
         tx('•  ' + s, fontsize=6.4, dy=0.019)
     y -= 0.01
     tx('Supuestos a confirmar', fontsize=8.5, fontweight='bold', dy=0.022)
-    for s in ('Ruido de fondo: 85 dB(A) en bombas y alta temperatura, 70 en CT, 65 en CGBT, 60 en racks.',
+    for s in ('Ruido: alta temperatura 90–96 dB(A) (fichas de las 3 bombas de calor); bombas 85 supuesto; CT 70, CGBT 65, racks 60.',
               'Sensibilidad del proyector 100 dB (1 W / 1 m); apertura 90°.',
               'Zonas por sala hasta tener la sectorización. Montaje a unos 3 m, libre de equipos y bandejas.',
               'Base: ICO P00-0301 del PCP; posiciones aproximadas.'):
