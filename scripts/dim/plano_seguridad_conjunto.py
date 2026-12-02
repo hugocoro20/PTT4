@@ -57,7 +57,7 @@ TECLADOS = [('TE-01', (469, 676), 'Sala de bombas', 'Junto a BOM-02, lado interi
 SIRENAS = [('SI-01', (430, 542), 'Sala de bombas', 'Interior'),
            ('SI-02', (1358, 650), 'Sala de racks / CT', 'Interior, en el muro entre la sala de racks y el CT'),
            ('SI-03', (1370, 1290), 'Alta temperatura', 'Interior'),
-           ('SE-01', (330, 533), 'Sala de bombas', 'Exterior con baliza, fachada norte'),
+           ('SE-01', (480, 722), 'Sala de bombas', 'Exterior con baliza, fachada este junto a BOM-02 y la UCA-1'),
            ('SE-02', (1690, 930), 'Patio', 'Exterior con baliza, fachada este a mitad del patio vallado')]
 
 # Minidomos de escalera (CE4: una cámara por escalera y planta; 125 px/m en circulaciones)
