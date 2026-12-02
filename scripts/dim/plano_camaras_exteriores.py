@@ -167,7 +167,7 @@ def main():
               '   así que cada cámara garantiza 80 px/m hasta algo más de la mitad; «px/m fin» es la densidad en la esquina opuesta.',
               '«Cable»: estimación hasta el rack por recorrido ortogonal +10 %, con subidas y bajadas.',
               f'!  Superan los {LIM_CABLE} m de enlace permanente: {", ".join(largas) if largas else "ninguna"}.',
-              '   Necesitan armario de campo de seguridad con fibra hasta el rack, o electrónica dedicada.',
+              '   Solución: CE-01 a CE-08 al armario de seguridad de bombas; CE-12, CE-14 y CE-15 con conversor de medios y fibra desde R02.',
               'Alturas por defecto (fachada 4,5 m, báculo 6 m) a confirmar con arquitectura.',
               'Los equipos del patio pueden tapar visuales: revisar con su implantación.',
               'Patio sin dibujar en el PCP: posición y fondo según croquis del usuario.'):
