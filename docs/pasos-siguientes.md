@@ -19,6 +19,13 @@ Solo se actúa en lo nuevo o modificado (`planos/alcance/`, decisiones del 01/12
 Criterio cerrado el 01/12 (ver `docs/decisiones.md`): exteriores con lector + UCA, interiores con llave electrónica. Inventario: 7 puertas con lector en 3 UCA, 8 interiores con llave (más las galerías del sótano), estación de carga en la sala de racks.
 Comentarios que hay que dejar resueltos: #663, #666, #280 (resueltos con este criterio), #664 (intrusión), #665 (cámaras existentes/nuevas y perímetro), #848 (NVR local), #875 (cerrajería), #817 (puerta del vallado LA/LT), #439 (edificio anejo), #43 (elementos BIM fuera del Anexo B).
 
+### 0.3 Búsqueda en ACC (02/12/2026, hecha por el usuario con Cowork, solo lectura)
+- Sótano de bombas: no hay plano de PTT4 en `03_WIP\PTT4\04_DRA\INS\PDF` ni en `38-IT\PCD`. Solo los detalles CLI-P00-0124 (calor) y 0125 (frío) con la bajada al sótano. El PS1 encontrado es de PTT4S.
+- Sectorización: no hay plano SECTOREVAC. El anejo PCI del PCD (`38-IT\PCD\2. PCI\...CONTRAINCEND.docx`) remite a un anejo de estrategia de sectorización y evacuación.
+- Arquitectura con nombres de locales: no encontrada.
+- Ruido: fichas de bombas de calor agua-agua AT/MT (Trane, Carrier, Daikin) en `38-IT\PCD\1. Producción\1. Anejo\Apéndice 1. Producción\Apéndice 1.1. Uds. de producción`. Sin dato de ruido de las bombas de circulación (Grundfos) ni del CT.
+- Megafonía: nada específico de PTT4. Se cita una norma de la Dirección TIC de equipamiento de comunicaciones y megafonía v3.2 (16/01/2018): comprobar si aplica.
+
 ### 0.1 Dudas abiertas con el usuario
 - Plano o descripción del sótano de bombas (galerías y puertas).
 - ¿Uno o dos racks en la sala de racks (R01/R02 de 800×800 caben: la sala mide unos 3,9 × 4,9 m)?
