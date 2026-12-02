@@ -160,8 +160,8 @@ def main():
               'La bandeja de control 100 × 400 es independiente de la de datos y no comparte soporte con cables de 0,6/1 kV.'):
         ws4.append([s])
     # ------------------------------------------------------------ OPCIÓN 2 BANDEJAS
-    ws6 = wb.create_sheet('Opcion_2_bandejas')
-    cab(ws6, ['Tramo / zona', 'Datos (mm²)', 'Control (mm²)', 'Total (mm²)', 'Ancho mínimo (alto 60 mm)', 'Ocupación', 'Observaciones'], [52, 12, 12, 12, 14, 11, 60])
+    ws6 = wb.create_sheet('Datos_y_control_200x100')
+    cab(ws6, ['Tramo / zona', 'Datos (mm²)', 'Control (mm²)', 'Total (mm²)', 'Bandeja', 'Ocupación', 'Observaciones'], [52, 12, 12, 12, 14, 11, 60])
     ctl = {}
     for q, z, ea, ed, sa, sd, eq in SCI:
         an = ea + sa; mg = math.ceil((ed + sd) / 10); ctl[q] = an * A('Analógica') + mg * A('Manguera12') + eq * A('Bus')
@@ -174,11 +174,11 @@ def main():
         if q not in ('CCI-01A', 'CCI-01C'): filas.append((f'{q} · {z} (solo control)', 0, ctl[q], 'Zona de producción sin cables de datos del proyecto'))
     for nombre, d_, c, obs in filas:
         tot = d_ + c
-        ancho = next((w for w in (200, 300, 400, 500, 600) if tot / (w * 60) <= 0.6), 600)
-        ws6.append([nombre, round(d_), round(c), round(tot), f'{ancho} × 60', tot / (ancho * 60), obs])
+        ws6.append([nombre, round(d_), round(c), round(tot), '200 × 100', tot / 20000, obs])
         ws6.cell(ws6.max_row, 6).number_format = '0.0%'
+        ws6.cell(ws6.max_row, 6).fill = VERDE if tot / 20000 <= 0.6 else ROJO
     ws6.append([])
-    for s in ('Una bandeja para voz, datos y control con separador metálico continuo entre comunicaciones (IT / OT / seguridad) y mangueras de control, más la de megafonía E90.',
+    for s in ('Solución adoptada (02/12): una bandeja 200 × 100 en todo el recorrido para voz, datos y control, con separador metálico continuo, más la de megafonía 100 × 60 E90. Se mantiene el ancho de 200 mm de las bandejas del PCP.',
               'Condición: las mangueras de control van en muy baja tensión de seguridad (24 Vcc, 4–20 mA y buses). Las órdenes a 230 Vca se resuelven con relés en el cuadro y no entran en esta bandeja.',
               'Separaciones respecto a energía según UNE-EN 50174-2 y NRTC; ocupación ≤ 60 % (CE4 K2).',
               'Riesgo: el comentario de Aena MED-CNC-GEN-006-016 pide «bandejas independientes» para comunicaciones. Se justifica con el separador y con que el control es de muy baja tensión, no energía.'):
@@ -192,10 +192,11 @@ def main():
     for q, z, ea, ed, sa, sd, eq in SCI:
         an = ea + sa; mg = math.ceil((ed + sd) / 10); occ.append((q + ' ' + z, (an * A('Analógica') + mg * A('Manguera12') + eq * A('Bus')) / 40000))
     oc_max = max(occ, key=lambda x: x[1])
-    ws5.append(['Voz y datos (IT, OT y seguridad)', '200 × 60', f'{od[0]} · {od[1]}', od[5], 'La bandeja del PCP basta; se reutiliza con separadores por dominio.'])
-    ws5.append(['Control (BMS / SCI)', '100 × 400', oc_max[0], oc_max[1], 'Basta una 100 × 400 en cada zona; independiente de la de datos.'])
+    tot_max = max([dat.get('T5', 0) + ctl['CCI-01C'], dat.get('T7', 0) + ctl['CCI-01A']] + [ctl[q] for q in ctl])
+    ws5.append(['Voz, datos y control (IT, OT, seguridad y SCI)', '200 × 100 con separador', 'Alta temperatura o aerotermia (lo más cargado)', tot_max / 20000, 'Misma dimensión en todo el recorrido; reutiliza el trazado del PCP.'])
     ws5.append(['Megafonía', '100 × 60 E90', f'{om[0]} · {om[1]}', om[4], 'Bandeja propia; tamaño mínimo del sistema E90.'])
-    for r in range(2, 5): ws5.cell(r, 4).number_format = '0.0%'
+    ws5.append(['Pasamuros', 'EI 60, uno por bandeja y paso', 'Límites de sector (CT, AT, edificio de bombeo)', None, 'Ver hoja Pasamuros.'])
+    for r in range(2, 4): ws5.cell(r, 4).number_format = '0.0%'
     wb.save(OUT)
     print('ok', OUT)
     print('datos', [(f[0], f'{f[5]:.0%}') for f in ocupacion(DATOS, 200 * 60)])
