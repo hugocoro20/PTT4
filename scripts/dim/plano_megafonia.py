@@ -16,7 +16,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 sys.path.insert(0, str(Path(__file__).parent))
 from plano_camaras_exteriores import fondo, M_PT          # noqa: E402
-from plano_seguridad_conjunto import eje, SALAS            # noqa: E402
+from plano_seguridad_conjunto import eje, SALAS, SIRENAS   # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'datos/salida/PTT4_Plano_megafonia_P00'
@@ -75,6 +75,13 @@ def dibuja(ax, region):
         ox, oy = (-dy * 16, dx * 16) if dx == 0 else (dx * 6 + 0, -14)
         ax.text(x + ox + 14 * dx, y + oy + 14 * dy, f'{pid}\n{z}·{L[pid]}·{toma:g} W', fontsize=4.6, ha='center', va='center',
                 color='white', zorder=8, bbox=dict(boxstyle='round,pad=0.15', fc=col, ec='none'))
+    for s_id, (x, y), sala, tp in SIRENAS:          # sirenas de intrusión (otro sistema)
+        if not (rx0 <= x <= rx1 and ry0 <= y <= ry1): continue
+        ext = s_id.startswith('SE')
+        ax.add_patch(Polygon([(x - 8, y + 7), (x + 8, y + 7), (x, y - 8)], fc='#e74c3c' if ext else '#f1c40f', ec='black', lw=0.9, zorder=9))
+        ax.text(x, y + 1.5, '!', fontsize=6, fontweight='bold', ha='center', va='center', zorder=10)
+        ax.text(x, y + 11, s_id, fontsize=5, fontweight='bold', ha='center', va='top', zorder=10,
+                bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='black', lw=0.4))
     for z, (sala, _, _, col) in ZONAS.items():
         x0, y0, x1, y1 = SALAS[sala]
         if rx0 <= x0 <= rx1 and ry0 <= y0 <= ry1:
@@ -119,11 +126,18 @@ def main():
     y -= 0.022
     tx(f'Total P00: {tot_n} proyectores · {tot_p:g} W. Con el sótano: {tot_n + 4} proyectores · {tot_p + 120:g} W.', fontsize=7, fontweight='bold', dy=0.03)
     tx('Equipo (en R02)', fontsize=8.5, fontweight='bold', dy=0.022)
-    for s in ('Central UNE-EN 54-16, 6 canales (uno por zona) ≥ 340 W + amplificador de reserva ≥ 340 W.',
-              'Baterías 24 V 120 Ah; circuito 230 V propio fuera del SAI. Activación por interfaz cableada supervisada.',
+    for s in ('Central UNE-EN 54-16, 6 canales (uno por zona) ≥ 150 W + amplificador de reserva ≥ 150 W.',
+              'Baterías 24 V 100 Ah (≥ 93 Ah); circuito 230 V propio fuera del SAI. Activación por interfaz cableada supervisada.',
               'Cable PH120 2 × 1,5 mm² en bandeja propia 100 × 60 E90; tubo de 25 mm a cada proyector.',
               'Líneas A/B intercaladas en cada zona: una avería no deja la sala sin aviso.',
               'Sala cerrada y reverberante: el eco cubre el nivel; el número lo fija la cobertura directa (inteligibilidad).'):
+        tx('•  ' + s, fontsize=6.4, dy=0.019)
+    y -= 0.01
+    tx('Sirenas de intrusión (sistema distinto)', fontsize=8.5, fontweight='bold', dy=0.022)
+    for s in ('Triángulo amarillo SI: sirena interior ≥ 100 dB(A) a 1 m, a unos 2,5 m. Una por sala.',
+              'Triángulo rojo SE: sirena exterior con baliza y batería propia, ≥ 3 m, visible desde el acceso.',
+              'Gobernadas por la central de intrusión (exterior ≤ 90 s por activación); cableado propio, no la línea de megafonía.',
+              'Posiciones: propuesta, separadas de los proyectores.'):
         tx('•  ' + s, fontsize=6.4, dy=0.019)
     y -= 0.01
     tx('Supuestos a confirmar', fontsize=8.5, fontweight='bold', dy=0.022)
@@ -132,7 +146,7 @@ def main():
               'Zonas por sala hasta tener la sectorización. Montaje a unos 3 m, libre de equipos y bandejas.',
               'Base: ICO P00-0301 del PCP; posiciones aproximadas.'):
         tx('•  ' + s, fontsize=6.4, dy=0.019)
-    fig.suptitle('PTT4 · Megafonía de evacuación · Proyectores y zonas · Planta baja (P00)', x=0.012, ha='left', fontsize=13, fontweight='bold', color='#1f3f78')
+    fig.suptitle('PTT4 · Megafonía de evacuación y sirenas de intrusión · Planta baja (P00)', x=0.012, ha='left', fontsize=13, fontweight='bold', color='#1f3f78')
     for ext in ('pdf', 'png'):
         fig.savefig(f'{OUT}.{ext}', dpi=170 if ext == 'png' else None)
 
