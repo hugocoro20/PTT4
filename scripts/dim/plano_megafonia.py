@@ -32,15 +32,13 @@ ZONAS = {
 }
 # id, zona, posición (sobre la pared), dirección hacia la que emite (vector)
 PROY = [
-    ('MG-01', 'Z1', (287, 600), (1, 0)), ('MG-02', 'Z1', (287, 745), (1, 0)),
-    ('MG-03', 'Z1', (470, 595), (-1, 0)), ('MG-04', 'Z1', (470, 760), (-1, 0)),
-    ('MG-05', 'Z1', (378, 540), (0, 1)), ('MG-06', 'Z1', (378, 806), (0, -1)),
-    ('MG-07', 'Z3', (1298, 710), (0, -1)),
-    ('MG-08', 'Z4', (1420, 542), (0, 1)), ('MG-09', 'Z4', (1626, 542), (0, 1)), ('MG-10', 'Z4', (1523, 712), (0, -1)),
-    ('MG-11', 'Z5', (1368, 772), (1, 0)), ('MG-12', 'Z5', (1678, 772), (-1, 0)),
-    ('MG-13', 'Z6', (1368, 1100), (1, 0)), ('MG-14', 'Z6', (1368, 1187), (1, 0)), ('MG-15', 'Z6', (1368, 1274), (1, 0)),
-    ('MG-16', 'Z6', (1678, 1100), (-1, 0)), ('MG-17', 'Z6', (1678, 1150), (-1, 0)), ('MG-18', 'Z6', (1678, 1270), (-1, 0)),
-    ('MG-19', 'Z6', (1470, 1056), (0, 1)), ('MG-20', 'Z6', (1575, 1056), (0, 1)), ('MG-21', 'Z6', (1523, 1318), (0, -1)),
+    ('MG-01', 'Z1', (287, 605), (1, 0)), ('MG-02', 'Z1', (287, 750), (1, 0)),
+    ('MG-03', 'Z1', (470, 590), (-1, 0)), ('MG-04', 'Z1', (470, 765), (-1, 0)),
+    ('MG-05', 'Z3', (1298, 710), (0, -1)),
+    ('MG-06', 'Z4', (1440, 542), (0, 1)), ('MG-07', 'Z4', (1606, 542), (0, 1)),
+    ('MG-08', 'Z5', (1368, 772), (1, 0)), ('MG-09', 'Z5', (1678, 772), (-1, 0)),
+    ('MG-10', 'Z6', (1368, 1100), (1, 0)), ('MG-11', 'Z6', (1368, 1187), (1, 0)), ('MG-12', 'Z6', (1368, 1274), (1, 0)),
+    ('MG-13', 'Z6', (1678, 1143), (-1, 0)), ('MG-14', 'Z6', (1678, 1232), (-1, 0)), ('MG-15', 'Z6', (1678, 1300), (-1, 0)),
 ]
 
 
@@ -116,16 +114,16 @@ def main():
         for c, v in zip(cols, (z, sala, str(n), f'{toma:g} W', f'{alc:g} m', f'{n * toma:g} W')):
             t.text(c, y, v, transform=t.transAxes, va='top', fontsize=6.6, color=col if c == 0 else 'black')
         y -= 0.018
-    for c, v in zip(cols, ('Z2', 'Bombas sótano (sin plano)', '6', '30 W', '9.7 m', '180 W')):
+    for c, v in zip(cols, ('Z2', 'Bombas sótano (sin plano)', '4', '30 W', '9.7 m', '120 W')):
         t.text(c, y, v, transform=t.transAxes, va='top', fontsize=6.6, color='#777777')
     y -= 0.022
-    tx(f'Total P00: {tot_n} proyectores · {tot_p:g} W. Con el sótano: {tot_n + 6} proyectores · {tot_p + 180:g} W.', fontsize=7, fontweight='bold', dy=0.03)
+    tx(f'Total P00: {tot_n} proyectores · {tot_p:g} W. Con el sótano: {tot_n + 4} proyectores · {tot_p + 120:g} W.', fontsize=7, fontweight='bold', dy=0.03)
     tx('Equipo (en R02)', fontsize=8.5, fontweight='bold', dy=0.022)
     for s in ('Central UNE-EN 54-16, 6 canales (uno por zona) ≥ 340 W + amplificador de reserva ≥ 340 W.',
               'Baterías 24 V 120 Ah; circuito 230 V propio fuera del SAI. Activación por interfaz cableada supervisada.',
               'Cable PH120 2 × 1,5 mm² en bandeja propia 100 × 60 E90; tubo de 25 mm a cada proyector.',
               'Líneas A/B intercaladas en cada zona: una avería no deja la sala sin aviso.',
-              'Caída de tensión máxima ≈ 3,2 % (bombas sótano, 150 m) frente al 10 % admitido.'):
+              'Sala cerrada y reverberante: el eco cubre el nivel; el número lo fija la cobertura directa (inteligibilidad).'):
         tx('•  ' + s, fontsize=6.4, dy=0.019)
     y -= 0.01
     tx('Supuestos a confirmar', fontsize=8.5, fontweight='bold', dy=0.022)

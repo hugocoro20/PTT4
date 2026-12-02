@@ -255,24 +255,26 @@ for c in ws[ws.max_row]:
     c.font = B
 
 # ---------------------------------------------------------------- MEGAFONÍA POR ZONAS
-ws = sheet('Megafonia_zonas', [30, 10, 12, 12, 10, 12, 12, 12, 12, 40],
-           ['Zona', 'Área (m²)', 'Ruido supuesto dB(A)', 'Nivel exigido dB(A)', 'Toma (W)', 'Nivel a 1 m dB', 'Alcance (m)', 'Proyectores', 'Potencia (W)', 'Observaciones'])
+ws = sheet('Megafonia_zonas', [30, 10, 12, 12, 10, 12, 12, 12, 12, 40, 12],
+           ['Zona', 'Área (m²)', 'Ruido supuesto dB(A)', 'Nivel exigido dB(A)', 'Toma (W)', 'Nivel a 1 m dB', 'Alcance (m)', 'Proyectores', 'Potencia (W)', 'Observaciones', 'Mínimo por geometría'])
 ws.append(['Sensibilidad del proyector (1 W / 1 m)', 100, 'dB', 'Supuesto; se ajusta al modelo UNE-EN 54-24 elegido'])
 ws.cell(ws.max_row, 2).fill = IN
 r0 = ws.max_row + 1
-for z, a, n, p, obs in [('Bombas planta baja', 256, 85, 30, 'Bombas en marcha'), ('Bombas sótano', 256, 85, 30, 'Estimado: sin plano'),
-                        ('Sala de racks', 88, 60, 7.5, 'K–L / 20–25: unos 7,3 × 12,1 m'), ('CT', 273, 70, 15, ''), ('CGBT', 135, 65, 15, ''),
-                        ('Alta temperatura', 417, 85, 30, 'Bombas de calor en marcha')]:
+for z, a, n, p, obs, mn in [('Bombas planta baja', 256, 85, 30, 'Bombas en marcha; dos por pared larga', 4), ('Bombas sótano', 256, 85, 30, 'Estimado: sin plano', 4),
+                        ('Sala de racks', 88, 60, 7.5, 'K–L / 20–25: unos 7,3 × 12,1 m', 1), ('CT', 273, 70, 15, 'Dos en la pared norte', 2),
+                        ('CGBT', 135, 65, 15, 'Uno en cada extremo (22 m de largo)', 2),
+                        ('Alta temperatura', 417, 85, 30, 'Bombas de calor en marcha; tres por pared larga', 6)]:
     r = ws.max_row + 1
     ws.append([z, a, n, f'=MAX(65,C{r}+10)', p, f'=$B$4+10*LOG10(E{r})', f'=MIN(15,10^((F{r}-D{r})/20))',
-               f'=MAX(1,CEILING(B{r}/(0.5*G{r}^2),1))', f'=H{r}*E{r}', obs])
-    for c in (2, 3, 5): ws.cell(r, c).fill = IN
+               f'=MAX(K{r},CEILING(B{r}/(0.75*G{r}^2),1))', f'=H{r}*E{r}', obs, mn])
+    for c in (2, 3, 5, 11): ws.cell(r, c).fill = IN
     for c in (6, 7): ws.cell(r, c).number_format = '0.0'
 r1 = ws.max_row
 ws.append(['TOTAL', f'=SUM(B{r0}:B{r1})', '', '', '', '', '', f'=COUNTA(A{r0}:A{r1})', f'=SUM(I{r0}:I{r1})', f'=MAX(I{r0}:I{r1})'])
 for c in ws[ws.max_row]: c.font = B
 ws.append([]); ws.append(['Criterio: nivel ≥ 65 dB(A) y ≥ ruido + 10 dB (UNE 23007-32); alcance limitado a 15 m por inteligibilidad (STI ≥ 0,50).'])
-ws.append(['Proyectores = área / (0,5 × alcance²): cobertura útil de un proyector de pared. Ruidos supuestos: se sustituyen por medida o dato de equipos.'])
+ws.append(['Proyectores = máx(mínimo por geometría; área / (0,75 × alcance²)). Salas cerradas y reverberantes: el campo reverberante cubre el nivel con pocos proyectores, pero la inteligibilidad exige que cada punto tenga sonido directo; se cubre desde las paredes largas sin solapes redundantes.'])
+ws.append(['Ruidos supuestos: se sustituyen por medida o dato de equipos. El estudio acústico (STI ≥ 0,50, UNE 23007-32) confirma el número final.'])
 ws.append(['H11 = zonas · I11 = carga conectada · J11 = zona mayor (se usan en la hoja Entradas).'])
 
 # ---------------------------------------------------------------- ARMARIO DE BOMBAS
