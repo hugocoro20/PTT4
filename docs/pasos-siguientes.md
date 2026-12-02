@@ -6,6 +6,56 @@ Traspaso del 01/12/2026. Este documento permite continuar el trabajo sin el cont
 - `docs/criterios/CE4_CRITERIOS_DIMENSIONADO_PARA_PTT4.md`: criterios.
 - `docs/dimensionado/solucion_PTT4.md`: resultados del dimensionado.
 
+## Estado a 02/12/2026 (léase primero)
+
+El trabajo de esta fase está en `scripts/dim/` y se regenera entero con `scripts/regenerar.sh` (salidas en `datos/salida/`). Las decisiones, con fecha y motivo, están en `docs/decisiones.md`.
+
+**Hecho (planta baja y sótano de bombas):**
+- Alcance: sala de bombas (= «edificio anejo» del PCP) con su sótano (foso de 3 × 10,35 m a −4,79 m), sala de racks, CT, CGBT, alta temperatura y patio vallado de la fachada este. La franja 29–38 queda fuera.
+- Control de accesos: lector + UCA en puertas exteriores, llave electrónica en interiores, 3 UCA, estación de carga en racks → `build_inventario.py`, `plano_puertas.py`.
+- CCTV: 16 bullet exteriores (8 en bombas), minidomos enfrentados a cada puerta y en la escalera, NVR en R02 → `plano_camaras_exteriores.py`, `plano_seguridad_conjunto.py`.
+- Intrusión: 14 volumétricos, 4 teclados, 3 sirenas interiores y 2 exteriores, central en R02 → `plano_volumetricos.py`.
+- Megafonía: 13 proyectores en P00 + 1 en el sótano, 6 zonas → `plano_megafonia.py` (incluye las sirenas).
+- Redes: R01 (IT + OT) y R02 (seguridad + megafonía) en la sala de racks; armario de seguridad de 12U en bombas; conversores de medios en dos cajas para CE-12/14/15 → `build_dim.py`.
+- Bandejas: voz, datos y control 200×100 con separador y megafonía 100×60 E90 sobre el trazado del PCP; 10 pasamuros EI 60 → `build_cables.py`, `plano_bandejas.py`.
+- Listado de elementos para BIM: `datos/salida/PTT4_Elementos_seguridad_P00.xlsx`.
+
+**Pendiente, por orden:**
+1. Respuestas del usuario: avisadores ópticos en alta temperatura (90–96 dB(A)); volumétrico en la puerta de galería del sótano; superficie real de la sala de racks (el anejo PCI dice 25 m²); confirmar el riesgo del comentario MED-CNC-GEN-006-016 al juntar datos y control.
+2. SCI: re-contar el Apéndice 8 (`datos/entrada/`) con los criterios del anejo v1 y rehacer anejo y listado solo con producción; partida alzada de integración con el sistema de SAMPOL.
+3. Anejo de estrategia de sectorización (zonas de megafonía y posición exacta de pasamuros).
+4. Anejo COM con todo lo anterior, respuesta a los comentarios DIC, presupuesto y pliego.
+
+Fuentes de ACC recibidas el 02/12 (sótano, fichas de ruido, anejo PCI, planos CLI): no están en el repo; solo se usaron para leer.
+
+## 0. Alcance redefinido el 01/12/2026 (prevalece sobre lo que sigue)
+
+Solo se actúa en lo nuevo o modificado (`planos/alcance/`, decisiones del 01/12 en `docs/decisiones.md`):
+- **Zonas con todos los sistemas** (CCTV, accesos, intrusión, megafonía de evacuación, tomas, bandejas): sala de bombas (P00 + sótano), CT, CGBT, alta temperatura y sala de racks.
+- **Fuera:** zona tachada M–P / 29–38. Aerotermia y edificio anejo no están marcados (a confirmar si salen; ver apartado 0.1).
+- **CCTV exterior:** nueva vigilancia perimetral del edificio de bombas y de la zona de alta temperatura. NVR en el rack de la sala de racks.
+- **SCI:** solo los puntos del Apéndice 8 de producción. El edificio queda en el sistema de control existente (SAMPOL); integración por partida alzada.
+- Inventario de partida: `scripts/dim/build_inventario.py` → `datos/salida/PTT4_Inventario_alcance.xlsx`.
+
+### 0.2 Control de accesos
+Criterio cerrado el 01/12 (ver `docs/decisiones.md`): exteriores con lector + UCA, interiores con llave electrónica. Inventario: 7 puertas con lector en 3 UCA, 8 interiores con llave (más las galerías del sótano), estación de carga en la sala de racks.
+Comentarios que hay que dejar resueltos: #663, #666, #280 (resueltos con este criterio), #664 (intrusión), #665 (cámaras existentes/nuevas y perímetro), #848 (NVR local), #875 (cerrajería), #817 (puerta del vallado LA/LT), #439 (edificio anejo), #43 (elementos BIM fuera del Anexo B).
+
+### 0.3 Búsqueda en ACC (02/12/2026, hecha por el usuario con Cowork, solo lectura)
+- Sótano de bombas: no hay plano de PTT4 en `03_WIP\PTT4\04_DRA\INS\PDF` ni en `38-IT\PCD`. Solo los detalles CLI-P00-0124 (calor) y 0125 (frío) con la bajada al sótano. El PS1 encontrado es de PTT4S.
+- Sectorización: no hay plano SECTOREVAC. El anejo PCI del PCD (`38-IT\PCD\2. PCI\...CONTRAINCEND.docx`) remite a un anejo de estrategia de sectorización y evacuación.
+- Arquitectura con nombres de locales: no encontrada.
+- Ruido: fichas de bombas de calor agua-agua AT/MT (Trane, Carrier, Daikin) en `38-IT\PCD\1. Producción\1. Anejo\Apéndice 1. Producción\Apéndice 1.1. Uds. de producción`. Sin dato de ruido de las bombas de circulación (Grundfos) ni del CT.
+- Megafonía: nada específico de PTT4. Se cita una norma de la Dirección TIC de equipamiento de comunicaciones y megafonía v3.2 (16/01/2018): comprobar si aplica.
+
+### 0.1 Dudas abiertas con el usuario
+- Plano o descripción del sótano de bombas (galerías y puertas).
+- ¿Uno o dos racks en la sala de racks (R01/R02 de 800×800 caben: la sala mide unos 3,9 × 4,9 m)?
+- ¿Aerotermia (AM-01) y edificio anejo quedan fuera?
+- ¿Puesto de supervisión propio del SCI nuevo o solo a través del sistema existente?
+- ¿Sigue la partida de integración del CT en SIGIDEL?
+- Apéndice 8: rótulo «Terminal 4 Satélite» en el total, cabecera «Apéndice 4», falta la columna de integración.
+
 ## 1. Dónde estamos
 
 | Entregable / tarea | Estado | Dónde |

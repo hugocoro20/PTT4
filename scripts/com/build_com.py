@@ -5,7 +5,11 @@ from docx import Document
 from docx.oxml.ns import qn
 from PIL import Image
 
-SRC = sys.argv[1]; OUT = sys.argv[2]; FIG = sys.argv[3]
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[2]
+A = sys.argv[1:] + [None] * 3
+SRC = A[0] or str(ROOT / 'teleco/PTT4S_referencia/PTT4S-AYEL-PCD-GEN-ANE-INS-COM-GEN-0000-V00-COMUNICAC.docx')
+OUT = A[1] or str(ROOT / 'datos/salida/PTT4-AYEL-PCD-GEN-ANE-INS-COM-GEN-0000-V00-COMUNICAC.docx')
+FIG = A[2] or str(ROOT / 'datos/salida/fig_com')
 d = Document(SRC)
 body = d.element.body
 exec(open(__file__.rsplit('/', 1)[0] + '/helpers.py').read())

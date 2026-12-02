@@ -40,17 +40,19 @@ teleco/                 Selección de OneDrive Teleco (PCP PTT4, referencia PTT4
 `ayeus/` y `teleco/` son copias de solo lectura de los documentos de entrada; cada una tiene su README con el origen. No se editan aquí.
 
 ## Cómo regenerar
-Requisitos: Python 3.10+, `pip install python-docx openpyxl pillow matplotlib`.
+Requisitos: Python 3.10+, `pip install python-docx openpyxl pillow matplotlib` (el entorno en la nube «PTT4» ya los instala).
 ```bash
-# Anejo COM: base .docx, salida .docx, carpeta de figuras
-python scripts/com/build_com.py  <anejo_base.docx> <salida.docx> <dir_figuras>
-# Anejo SCI
-python scripts/sci/figs.py       # figuras
-python scripts/sci/build_anejo.py <anejo_base.docx> <salida.docx> <dir_figuras>
-# Listado de puntos
-python scripts/listado/build_listado.py <salida.xlsx>
+scripts/regenerar.sh        # todo: figuras, anejos SCI y COM, listado, dimensionado y comentarios BIM
 ```
-> **Nota:** algunos scripts tienen rutas absolutas del entorno donde se generaron (`/mnt/user-data/uploads/...`, `REF`/`SRC` en `build_listado.py`). Antes de ejecutarlos en local, apuntar esas constantes a la copia de OneDrive indicada en `docs/RUTAS.md`. Pendiente parametrizarlas.
+Los scripts leen sus entradas de `teleco/` y `ayeus/` y escriben en `datos/salida/`, sin depender de OneDrive ni de ACC. Cada uno acepta rutas por argumento para usar otra base:
+```bash
+python scripts/com/build_com.py      [anejo_base.docx] [salida.docx] [dir_figuras]
+python scripts/sci/build_anejo.py    [anejo_base.docx] [salida.docx] [dir_figuras]
+python scripts/listado/build_listado.py [salida.xlsx]
+python scripts/dim/build_dim.py         [salida.xlsx]
+python scripts/bim/build_comentarios_bim.py [salida.xlsx]
+```
+Bases por defecto: anejos COM y SCI de PTT4S (`teleco/PTT4S_referencia/`), listado PTT4S + Apéndice X del PCP (`teleco/`), maestro de comentarios e incidencias (`ayeus/01_comentarios/`). Si cambia un original en OneDrive/ACC, se vuelve a copiar a `teleco/` o `ayeus/`.
 
 ## Forma de trabajo (dos cuentas en paralelo)
 

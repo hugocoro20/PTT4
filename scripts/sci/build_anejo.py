@@ -4,7 +4,11 @@ import copy, sys, re
 from docx import Document
 from PIL import Image
 
-SRC = sys.argv[1]; OUT = sys.argv[2]; FIG = sys.argv[3]
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[2]
+A = sys.argv[1:] + [None] * 3
+SRC = A[0] or str(ROOT / 'teleco/PTT4S_referencia/PTT4S-AYEL-PCD-GEN-ANE-INS-BMS-GEN-0000-V00-ANEJOBMS.docx')
+OUT = A[1] or str(ROOT / 'datos/salida/PTT4-AYEL-PCD-GEN-ANE-INS-BMS-GEN-0000-V00-ANEJOBMS.docx')
+FIG = A[2] or str(ROOT / 'datos/salida/fig_sci')
 d = Document(SRC)
 body = d.element.body
 

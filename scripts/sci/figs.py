@@ -1,4 +1,6 @@
-import matplotlib; matplotlib.use('Agg')
+import matplotlib, os, sys; matplotlib.use('Agg')
+FIGDIR = sys.argv[1] if len(sys.argv) > 1 else 'fig'
+os.makedirs(FIGDIR, exist_ok=True)
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 NAVY='#1f3f78'; BLUE='#2e6db4'; LB='#e3eef9'; OR='#f08a24'; LOR='#fde3c8'; GR='#555555'; RED='#d62728'
@@ -15,7 +17,7 @@ def line(ax,xs,ys,c=GR,ls='-',lw=1.4,arrow=False):
 def legend(ax,x,y,items):
     for i,(t,c,ls) in enumerate(items):
         yy=y-i*3.2; ax.plot([x,x+8],[yy,yy],color=c,ls=ls,lw=1.6); ax.text(x+10,yy,t,va='center',fontsize=8.5,color=NAVY)
-def save(f,name): f.savefig(f'fig/{name}.png',dpi=170,bbox_inches='tight',facecolor='white'); plt.close(f)
+def save(f,name): f.savefig(f'{FIGDIR}/{name}.png',dpi=170,bbox_inches='tight',facecolor='white'); plt.close(f)
 
 # F1 arquitectura
 f,ax=fig(16,10)
