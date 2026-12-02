@@ -12,7 +12,7 @@ OUT = A[1] or str(ROOT / 'datos/salida/PTT4-AYEL-PCD-GEN-ANE-INS-COM-GEN-0000-V0
 FIG = A[2] or str(ROOT / 'datos/salida/fig_com')
 d = Document(SRC)
 body = d.element.body
-exec(open(__file__.rsplit('/', 1)[0] + '/helpers.py').read())
+exec(open(__import__('pathlib').Path(__file__).with_name('helpers.py'), encoding='utf-8').read())
 
 T = d.tables
 # ------------------------------------------------- 1. sustituciones globales
