@@ -8,6 +8,7 @@ Raíz: `C:\Users\<usuario>\OneDrive - AYESA\TELECOMUNICACIONES - TELECO\T4`
 | Contenido | Ruta relativa |
 |---|---|
 | Carpeta de trabajo PCD PTT4 (entregables vivos) | `PTT4\05 PCD\Trabajando comunicaciones` |
+| Entregables generados por el repo (desde 02/12/2026) | `PTT4\ENTREGA` (se copian con `scripts\entrega.ps1`) |
 | Copia de referencia PTT4S (anejos COM/SCI, listado, apartado memoria) | `PTT4\05 PCD\Trabajando comunicaciones\ref` |
 | PCP V00 ordenado (base de revisión) | `PTT4\Archivos orden` (`Entrega v00\EDIT`) |
 | Listado de puntos de Producción del PCP | `PTT4\Apéndice X. Listado de puntos.xlsx` |
