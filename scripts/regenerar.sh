@@ -15,5 +15,6 @@ python3 scripts/dim/plano_puertas.py
 python3 scripts/dim/plano_camaras_exteriores.py
 python3 scripts/dim/plano_volumetricos.py
 python3 scripts/dim/plano_seguridad_conjunto.py
+python3 scripts/dim/plano_megafonia.py
 python3 scripts/bim/build_comentarios_bim.py
 echo "Entregables regenerados en $S/"
