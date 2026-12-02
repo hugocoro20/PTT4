@@ -6,6 +6,28 @@ Traspaso del 01/12/2026. Este documento permite continuar el trabajo sin el cont
 - `docs/criterios/CE4_CRITERIOS_DIMENSIONADO_PARA_PTT4.md`: criterios.
 - `docs/dimensionado/solucion_PTT4.md`: resultados del dimensionado.
 
+## Estado a 02/12/2026 (léase primero)
+
+El trabajo de esta fase está en `scripts/dim/` y se regenera entero con `scripts/regenerar.sh` (salidas en `datos/salida/`). Las decisiones, con fecha y motivo, están en `docs/decisiones.md`.
+
+**Hecho (planta baja y sótano de bombas):**
+- Alcance: sala de bombas (= «edificio anejo» del PCP) con su sótano (foso de 3 × 10,35 m a −4,79 m), sala de racks, CT, CGBT, alta temperatura y patio vallado de la fachada este. La franja 29–38 queda fuera.
+- Control de accesos: lector + UCA en puertas exteriores, llave electrónica en interiores, 3 UCA, estación de carga en racks → `build_inventario.py`, `plano_puertas.py`.
+- CCTV: 16 bullet exteriores (8 en bombas), minidomos enfrentados a cada puerta y en la escalera, NVR en R02 → `plano_camaras_exteriores.py`, `plano_seguridad_conjunto.py`.
+- Intrusión: 14 volumétricos, 4 teclados, 3 sirenas interiores y 2 exteriores, central en R02 → `plano_volumetricos.py`.
+- Megafonía: 13 proyectores en P00 + 1 en el sótano, 6 zonas → `plano_megafonia.py` (incluye las sirenas).
+- Redes: R01 (IT + OT) y R02 (seguridad + megafonía) en la sala de racks; armario de seguridad de 12U en bombas; conversores de medios en dos cajas para CE-12/14/15 → `build_dim.py`.
+- Bandejas: voz, datos y control 200×100 con separador y megafonía 100×60 E90 sobre el trazado del PCP; 10 pasamuros EI 60 → `build_cables.py`, `plano_bandejas.py`.
+- Listado de elementos para BIM: `datos/salida/PTT4_Elementos_seguridad_P00.xlsx`.
+
+**Pendiente, por orden:**
+1. Respuestas del usuario: avisadores ópticos en alta temperatura (90–96 dB(A)); volumétrico en la puerta de galería del sótano; superficie real de la sala de racks (el anejo PCI dice 25 m²); confirmar el riesgo del comentario MED-CNC-GEN-006-016 al juntar datos y control.
+2. SCI: re-contar el Apéndice 8 (`datos/entrada/`) con los criterios del anejo v1 y rehacer anejo y listado solo con producción; partida alzada de integración con el sistema de SAMPOL.
+3. Anejo de estrategia de sectorización (zonas de megafonía y posición exacta de pasamuros).
+4. Anejo COM con todo lo anterior, respuesta a los comentarios DIC, presupuesto y pliego.
+
+Fuentes de ACC recibidas el 02/12 (sótano, fichas de ruido, anejo PCI, planos CLI): no están en el repo; solo se usaron para leer.
+
 ## 0. Alcance redefinido el 01/12/2026 (prevalece sobre lo que sigue)
 
 Solo se actúa en lo nuevo o modificado (`planos/alcance/`, decisiones del 01/12 en `docs/decisiones.md`):
