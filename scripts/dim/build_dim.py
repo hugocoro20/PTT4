@@ -261,7 +261,7 @@ ws.append(['Sensibilidad del proyector (1 W / 1 m)', 100, 'dB', 'Supuesto; se aj
 ws.cell(ws.max_row, 2).fill = IN
 r0 = ws.max_row + 1
 for z, a, n, p, obs in [('Bombas planta baja', 256, 85, 30, 'Bombas en marcha'), ('Bombas sótano', 256, 85, 30, 'Estimado: sin plano'),
-                        ('Sala de racks', 125, 60, 7.5, ''), ('CT', 273, 70, 15, ''), ('CGBT', 135, 65, 15, ''),
+                        ('Sala de racks', 88, 60, 7.5, 'K–L / 20–25: unos 7,3 × 12,1 m'), ('CT', 273, 70, 15, ''), ('CGBT', 135, 65, 15, ''),
                         ('Alta temperatura', 417, 85, 30, 'Bombas de calor en marcha')]:
     r = ws.max_row + 1
     ws.append([z, a, n, f'=MAX(65,C{r}+10)', p, f'=$B$4+10*LOG10(E{r})', f'=MIN(15,10^((F{r}-D{r})/20))',
