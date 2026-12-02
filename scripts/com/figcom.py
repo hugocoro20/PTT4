@@ -1,7 +1,7 @@
 import sys, pathlib
 _FIGS = pathlib.Path(__file__).resolve().parents[1] / 'sci' / 'figs.py'
 sys.argv = sys.argv[:2]
-exec(open(_FIGS).read().split('# F1 arquitectura')[0])
+exec(open(_FIGS, encoding='utf-8').read().split('# F1 arquitectura')[0])
 PU='#7b3fa0'; GN='#2a9d4a'
 f,ax=fig(15,10); ax.set_ylim(-9,100)
 # zonas
