@@ -54,11 +54,11 @@ TECLADOS = [('TE-01', (469, 676), 'Sala de bombas', 'Junto a BOM-02, lado interi
             ('TE-02', (1318, 543), 'Sala de racks', 'Junto a RAC-02, lado interior'),
             ('TE-03', (1677, 700), 'CT', 'Junto a CT-03, lado interior'),
             ('TE-04', (1677, 1160), 'Alta temperatura', 'Junto a AT-03, lado interior')]
-SIRENAS = [('SI-01', (430, 542), 'Sala de bombas', 'Interior'), ('SI-02', (1252, 665), 'Sala de racks', 'Interior'),
-           ('SI-03', (1370, 600), 'CT', 'Interior'), ('SI-04', (1500, 800), 'CGBT', 'Interior'),
-           ('SI-05', (1370, 1290), 'Alta temperatura', 'Interior'),
+SIRENAS = [('SI-01', (430, 542), 'Sala de bombas', 'Interior'),
+           ('SI-02', (1358, 650), 'Sala de racks / CT', 'Interior, en el muro entre la sala de racks y el CT'),
+           ('SI-03', (1370, 1290), 'Alta temperatura', 'Interior'),
            ('SE-01', (330, 533), 'Sala de bombas', 'Exterior con baliza, fachada norte'),
-           ('SE-02', (1523, 531), 'Edificio principal', 'Exterior con baliza, fachada norte')]
+           ('SE-02', (1690, 930), 'Patio', 'Exterior con baliza, fachada este a mitad del patio vallado')]
 
 # Minidomos de escalera (CE4: una cámara por escalera y planta; 125 px/m en circulaciones)
 ESCALERAS = [('CI-ESC-01', (466, 627), (414, 686), 'Sala de bombas', 'Escalera al sótano, planta baja: desde la esquina del núcleo hacia el tramo'),

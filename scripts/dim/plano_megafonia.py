@@ -134,7 +134,7 @@ def main():
         tx('•  ' + s, fontsize=6.4, dy=0.019)
     y -= 0.01
     tx('Sirenas de intrusión (sistema distinto)', fontsize=8.5, fontweight='bold', dy=0.022)
-    for s in ('Triángulo amarillo SI: sirena interior ≥ 100 dB(A) a 1 m, a unos 2,5 m. Una por sala.',
+    for s in ('Triángulo amarillo SI: sirena interior ≥ 100 dB(A) a 1 m, a unos 2,5 m: bombas, muro racks/CT y alta temperatura.',
               'Triángulo rojo SE: sirena exterior con baliza y batería propia, ≥ 3 m, visible desde el acceso.',
               'Gobernadas por la central de intrusión (exterior ≤ 90 s por activación); cableado propio, no la línea de megafonía.',
               'Posiciones: propuesta, separadas de los proyectores.'):
